@@ -3,6 +3,7 @@ package app.revanced.patches.youtube.utils.missingresources
 import app.revanced.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.revanced.patcher.extensions.InstructionExtensions.getInstruction
 import app.revanced.patcher.patch.bytecodePatch
+import app.revanced.patcher.patch.BytecodePatch
 import app.revanced.patcher.patch.resourcePatch
 import app.revanced.patcher.patch.ResourcePatch
 import app.revanced.patcher.util.smali.ExternalLabel
@@ -14,7 +15,7 @@ import app.revanced.util.ResourceGroup
 import app.revanced.util.copyResources
 import app.revanced.util.fingerprint.methodOrThrow
 
-private val addMissingResourcesBytecodePatch = bytecodePatch {
+private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
     execute {
         // Hook navigation bar getDrawable to resolve button_color_transparent_background dynamically when p1 == 0
         navigationBarGetDrawableFingerprint.methodOrThrow().apply {

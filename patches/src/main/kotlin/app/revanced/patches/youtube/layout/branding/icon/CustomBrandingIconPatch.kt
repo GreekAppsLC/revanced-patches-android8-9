@@ -142,7 +142,7 @@ val customBrandingIconPatch = resourcePatch(
         if (!is_19_34_or_greater) {
             return@execute
         }
-        if (appIconOption == "youtube") {
+        if (appIconOption.value == "youtube") {
             return@execute
         }
 

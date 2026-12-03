@@ -198,6 +198,7 @@ private fun ResourcePatchContext.copyStringsXml(
         }
     }
 }
+}
 /**
  * Updates the contents of the destination strings.xml file by merging it with the source strings.xml file.
  *

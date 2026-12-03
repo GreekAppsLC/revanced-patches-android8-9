@@ -78,8 +78,8 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
         """,
         ExternalLabel("ignore", getInstruction(jumpIndex))
     )
+    }
 } catch (_: Exception) {
-}
 }
 }
 

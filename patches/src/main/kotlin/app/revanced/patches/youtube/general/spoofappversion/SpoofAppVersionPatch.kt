@@ -82,7 +82,7 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
 } catch (_: Exception) {
 }
 }
-
+}
 @Suppress("unused")
 val spoofAppVersionPatch = resourcePatch(
     SPOOF_APP_VERSION.title,

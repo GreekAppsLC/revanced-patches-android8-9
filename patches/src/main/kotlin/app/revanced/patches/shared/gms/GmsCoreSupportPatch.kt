@@ -51,8 +51,8 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 private const val PACKAGE_NAME_REGEX_PATTERN = "^[a-z]\\w*(\\.[a-z]\\w*)+\$"
 
-private const val CLONE_PACKAGE_NAME_YOUTUBE = "com.rvx.android.youtube"
-private const val DEFAULT_PACKAGE_NAME_YOUTUBE = "app.rvx.android.youtube"
+private const val CLONE_PACKAGE_NAME_YOUTUBE = "com.gre.android.youtube"
+private const val DEFAULT_PACKAGE_NAME_YOUTUBE = "app.gre.android.youtube"
 internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE = "com.google.android.youtube"
 
 private const val CLONE_PACKAGE_NAME_YOUTUBE_MUSIC = "com.rvx.android.apps.youtube.music"

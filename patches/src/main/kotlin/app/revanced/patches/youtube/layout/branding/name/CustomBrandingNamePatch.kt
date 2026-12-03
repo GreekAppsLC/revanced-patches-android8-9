@@ -8,7 +8,7 @@ import app.revanced.patches.youtube.utils.settings.settingsPatch
 import app.revanced.util.removeStringsElements
 import app.revanced.util.valueOrThrow
 
-private const val APP_NAME = "RVX"
+private const val APP_NAME = "GreeceTube"
 
 @Suppress("unused")
 val customBrandingNamePatch = resourcePatch(
@@ -23,9 +23,9 @@ val customBrandingNamePatch = resourcePatch(
         key = "appName",
         default = APP_NAME,
         values = mapOf(
-            "ReVanced Extended" to "ReVanced Extended",
-            "RVX" to APP_NAME,
-            "YouTube RVX" to "YouTube RVX",
+            "GreeceTube" to APP_NAME,
+            "GRE" to APP_NAME,
+            "YouTube Greece" to "YouTube Greece",
             "YouTube" to "YouTube",
         ),
         title = "App name",

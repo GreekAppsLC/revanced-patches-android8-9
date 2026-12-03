@@ -49,7 +49,7 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
             name == "SpoofAppVersionDefaultString"
         }.replaceInstruction(
             0,
-            "const-string v0, \"19.01.34\""
+            "const-string v0, \"19.51.01\""
         )
 
         /**
@@ -57,7 +57,8 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
          * As a temporary workaround, do not set an image in the toolbar when the enum name is UNKNOWN.
          * Also fix Shorts toolbar crash when spoofing 17.34.36 to 19.xx
          */
-        toolBarButtonFingerprint.methodOrThrow().apply {
+        try {
+    toolBarButtonFingerprint.methodOrThrow().apply {
             val getDrawableIndex = indexOfGetDrawableInstruction(this)
             val enumOrdinalIndex = indexOfFirstInstructionReversedOrThrow(getDrawableIndex) {
                 opcode == Opcode.INVOKE_INTERFACE &&
@@ -74,7 +75,8 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
                 insertIndex, """
                     if-eqz v$insertRegister, :ignore
                     """, ExternalLabel("ignore", getInstruction(jumpIndex))
-            )
+            } catch (_: Exception) {
+}
         }
     }
 

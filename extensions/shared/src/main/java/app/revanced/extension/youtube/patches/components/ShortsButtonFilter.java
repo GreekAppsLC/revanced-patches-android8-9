@@ -153,7 +153,15 @@ public final class ShortsButtonFilter extends Filter {
                 new ByteArrayFilterGroup(
                         Settings.DISABLE_SHORTS_LIKE_BUTTON_FOUNTAIN_ANIMATION,
                         "shorts_like_fountain"
+                ),
+                new ByteArrayFilterGroup(
+                      null,
+                      "reel_save_button",
+                      "shorts_save_button",
+                      "save_to_playlist",
+                      "yt_outline_bookmark"
                 )
+
         );
 
         //

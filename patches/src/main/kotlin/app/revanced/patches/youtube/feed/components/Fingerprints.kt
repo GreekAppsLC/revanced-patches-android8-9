@@ -145,7 +145,8 @@ internal val linearLayoutManagerItemCountsFingerprint = legacyFingerprint(
         Opcode.INVOKE_VIRTUAL,
     ),
     customFingerprint = { method, _ ->
-        method.definingClass == "Landroid/support/v7/widget/LinearLayoutManager;"
+        method.definingClass == "Landroid/support/v7/widget/LinearLayoutManager;" ||
+    method.definingClass == "Landroidx/recyclerview/widget/LinearLayoutManager;"
     }
 )
 

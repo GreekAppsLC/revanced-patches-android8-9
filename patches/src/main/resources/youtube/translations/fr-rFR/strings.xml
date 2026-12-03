@@ -4,223 +4,223 @@
     <string name="accessibility_settings_edu_opt_in_text">Activer les contrôles d\'accessibilité pour le lecteur vidéo ?</string>
     <string name="accessibility_settings_edu_opt_out_text">Vos contrôles sont modifiés car un service d\'accessibilité est activé.</string>
     <!-- Shared -->
-    <string name="revanced_extended_settings_title">RVX</string>
-    <string name="revanced_extended_settings_search_title">Rechercher sur %s</string>
-    <string name="revanced_extended_reset_to_default_toast">Réinitialiser les valeurs par défaut.</string>
-    <string name="revanced_preference_category_experimental_flag">Options expérimentales</string>
-    <string name="revanced_extended_confirm_user_dialog_title">Voulez-vous continuer ?</string>
-    <string name="revanced_extended_restart_first_run">Redémarrer pour charger l\'interface correctement</string>
-    <string name="revanced_extended_restart_message">Appliquer et redémarrer ?</string>
+    <string name="revanced_extended_settings_title">Setări GreciaTub</string>
+    <string name="revanced_extended_settings_search_title">Caută Setări %s</string>
+    <string name="revanced_extended_reset_to_default_toast">Resetat la valorile din fabrică.</string>
+    <string name="revanced_preference_category_experimental_flag">Opțiuni Experimentale</string>
+    <string name="revanced_extended_confirm_user_dialog_title">Vreți să continuați ?</string>
+    <string name="revanced_extended_restart_first_run">Reporniți aplicația pentru a corecta Interfața</string>
+    <string name="revanced_extended_restart_message">Reporniți aplicația ?</string>
     <string name="revanced_playback_speed_normal">Normal</string>
-    <string name="revanced_external_downloader_package_name_video_title">Nom du paquet du téléchargeur vidéo</string>
-    <string name="revanced_external_downloader_package_name_video_summary">Nom du paquet de l\'appli de téléchargement externe installée, telle que NewPipe ou YTDLnis.</string>
-    <string name="revanced_external_downloader_dialog_title">Téléchargeur externe</string>
-    <string name="revanced_external_downloader_not_installed_dialog_title">Attention</string>
-    <string name="revanced_external_downloader_not_installed_dialog_message">"%1$s n'est pas installé.
-Veuillez télécharger %2$s à partir du site web."</string>
-    <string name="revanced_external_downloader_not_installed_warning">%s n\'est pas installé. Veuillez l’installer.</string>
-    <string name="revanced_queue_manager_add_to_queue">Ajouter à la file d\'attente</string>
-    <string name="revanced_queue_manager_add_to_queue_and_open_queue">Ajouter à la file d\'attente et ouvrir la file d\'attente</string>
-    <string name="revanced_queue_manager_add_to_queue_and_play_video">Ajouter à la file d\'attente et lire la vidéo</string>
-    <string name="revanced_queue_manager_add_to_queue_and_reload_video">Ajouter à la file d\'attente et recharger la vidéo</string>
-    <string name="revanced_queue_manager_external_downloader">Téléchargeur externe</string>
-    <string name="revanced_queue_manager_open_queue">Ouvrir la file d\'attente</string>
-    <string name="revanced_queue_manager_queue">File d\'attente</string>
-    <string name="revanced_queue_manager_remove_from_queue">Retirer de la file d\'attente</string>
-    <string name="revanced_queue_manager_remove_from_queue_and_open_queue">Retirer de la file d\'attente et ouvrir la file d\'attente</string>
-    <string name="revanced_queue_manager_remove_from_queue_and_reload_video">Supprimer de la file d\'attente et recharger la vidéo</string>
-    <string name="revanced_queue_manager_remove_queue">Retirer de la file d\'attente</string>
-    <string name="revanced_queue_manager_save_queue">Enregistrer la file d’attente</string>
-    <string name="revanced_queue_manager_user_dialog_message">"Au lieu d’ouvrir un téléchargeur externe, ouvrez la boîte de dialogue du gestionnaire de file d’attente.
+    <string name="revanced_external_downloader_package_name_video_title">Folosit pentru a descărca videoclipuri</string>
+    <string name="revanced_external_downloader_package_name_video_summary">Descărcați orice videoclip de pe IuTub, folosind NiuPaip sau YTDLnis.</string>
+    <string name="revanced_external_downloader_dialog_title">Descarcator extern</string>
+    <string name="revanced_external_downloader_not_installed_dialog_title">Atenție</string>
+    <string name="revanced_external_downloader_not_installed_dialog_message">"%1$s nu este instalat.
+Puteți descărca %2$s de pe saitul ueb al lor."</string>
+    <string name="revanced_external_downloader_not_installed_warning">%s nu este instalat. Vreți să-l Descărcați?.</string>
+    <string name="revanced_queue_manager_add_to_queue">Adaugă în coada de redare</string>
+    <string name="revanced_queue_manager_add_to_queue_and_open_queue">Adaugă în coada de redare și deschide coada</string>
+    <string name="revanced_queue_manager_add_to_queue_and_play_video">Adaugă în coada de redare și redă videoclipul</string>
+    <string name="revanced_queue_manager_add_to_queue_and_reload_video">Adaugă în coada de redare și reîncarcă videoclipul</string>
+    <string name="revanced_queue_manager_external_downloader">Descărcător extern</string>
+    <string name="revanced_queue_manager_open_queue">Deschide coada de redare</string>
+    <string name="revanced_queue_manager_queue">Coadă de redare</string>
+    <string name="revanced_queue_manager_remove_from_queue">Elimină din coada de redare</string>
+    <string name="revanced_queue_manager_remove_from_queue_and_open_queue">Elimină din coada de redare și deschide coada</string>
+    <string name="revanced_queue_manager_remove_from_queue_and_reload_video">Elimină din coada de redare și reîncarcă videoclipul</string>
+    <string name="revanced_queue_manager_remove_queue">Șterge coada de redare</string>
+    <string name="revanced_queue_manager_save_queue">Salvează coada de redare</string>
+    <string name="revanced_queue_manager_user_dialog_message">"În loc să deschideți un descărcător extern, deschideți fereastra menajerului de coadă.
 
-Vous pouvez également accéder au gestionnaire de file d’attente en maintenant appuyé le bouton de retour situé sur la barre de navigation.
+Puteți accesa managerul de coadă și ținând apăsat butonul Înapoi din bara de navigare.
 
-Cette fonctionnalité est encore en cours de développement, donc la plupart des options risquent de ne pas fonctionner.
+Această funcție este încă în curs de dezvoltare, așa că majoritatea opțiunilor pot să nu funcționeze.
 
-Veuillez l’utiliser exclusivement à des fins de débogage."</string>
-    <string name="revanced_queue_manager_check_failed_auth">Connexion requise</string>
-    <string name="revanced_queue_manager_check_failed_generic">Gestionnaire de file d\'attente indisponible (%s).</string>
-    <string name="revanced_queue_manager_check_failed_playlist_id">Impossible d\'identifier la playlist</string>
-    <string name="revanced_queue_manager_check_failed_queue">La file d\'attente est vide</string>
-    <string name="revanced_queue_manager_check_failed_video_id">Impossible d\'identifier la vidéo</string>
-    <string name="revanced_queue_manager_fetch_failed_add">Échec de l\'ajout de la vidéo.</string>
-    <string name="revanced_queue_manager_fetch_failed_create">Échec de la création de la file d\'attente.</string>
-    <string name="revanced_queue_manager_fetch_failed_delete">Échec de la suppression de la file d\'attente.</string>
-    <string name="revanced_queue_manager_fetch_failed_remove">Échec de la suppression de la vidéo.</string>
-    <string name="revanced_queue_manager_fetch_failed_save">Échec de l\'enregistrement de la file d\'attente.</string>
-    <string name="revanced_queue_manager_fetch_succeeded_add">Vidéo ajoutée avec succès.</string>
-    <string name="revanced_queue_manager_fetch_succeeded_create">File d\'attente créée avec succès.</string>
-    <string name="revanced_queue_manager_fetch_succeeded_delete">File d\'attente supprimée avec succès.</string>
-    <string name="revanced_queue_manager_fetch_succeeded_remove">Vidéo supprimée avec succès.</string>
-    <string name="revanced_queue_manager_fetch_succeeded_save">File d\'attente enregistrée avec succès dans \'%s\'.</string>
-    <string name="revanced_language_title">Langue RVX</string>
-    <string name="revanced_language_DEFAULT">Langue de l\'application</string>
-    <string name="revanced_language_AM">"Amharique
+Folosiți-o exclusiv în scop de depanare."</string>
+    <string name="revanced_queue_manager_check_failed_auth">Autentificare necesară</string>
+    <string name="revanced_queue_manager_check_failed_generic">Menajerul de coadă este indisponibil (%s).</string>
+    <string name="revanced_queue_manager_check_failed_playlist_id">Imposibil de a identifica lista de redare</string>
+    <string name="revanced_queue_manager_check_failed_queue">Coada de redare este goală</string>
+    <string name="revanced_queue_manager_check_failed_video_id">Imposibil de a identifica videoclipul</string>
+    <string name="revanced_queue_manager_fetch_failed_add">Adăugarea videoclipului a eșuat.</string>
+    <string name="revanced_queue_manager_fetch_failed_create">Crearea cozii de redare a eșuat.</string>
+    <string name="revanced_queue_manager_fetch_failed_delete">Ștergerea cozii de redare a eșuat.</string>
+    <string name="revanced_queue_manager_fetch_failed_remove">Eliminarea videoclipului a eșuat.</string>
+    <string name="revanced_queue_manager_fetch_failed_save">Salvarea cozii de redare a eșuat.</string>
+    <string name="revanced_queue_manager_fetch_succeeded_add">Videoclip adăugat cu succes.</string>
+    <string name="revanced_queue_manager_fetch_succeeded_create">Coadă de redare creată cu succes.</string>
+    <string name="revanced_queue_manager_fetch_succeeded_delete">Coadă de redare ștearsă cu succes.</string>
+    <string name="revanced_queue_manager_fetch_succeeded_remove">Videoclip eliminat cu succes.</string>
+    <string name="revanced_queue_manager_fetch_succeeded_save">Coadă de redare salvată cu succes în \'%s\'.</string>
+    <string name="revanced_language_title">Limba AplicGrecia</string>
+    <string name="revanced_language_DEFAULT">Limba aplicației</string>
+    <string name="revanced_language_AM">"Armenă
 <small>አማርኛ</small>"</string>
-    <string name="revanced_language_AR">"Arabe
+    <string name="revanced_language_AR">"Arabă
 <small>العربية</small>"</string>
-    <string name="revanced_language_AZ">"Azerbaïdjanais
+    <string name="revanced_language_AZ">"Nema
 <small>Azərbaycan</small>"</string>
-    <string name="revanced_language_BE">"Biélorusse
+    <string name="revanced_language_BE">"Belarusă
 <small>беларуская</small>"</string>
-    <string name="revanced_language_BG">"Bulgare
+    <string name="revanced_language_BG">"Bulgară
 <small>Български</small>"</string>
-    <string name="revanced_language_BN">"Bengali
+    <string name="revanced_language_BN">"Nema
 <small>বাংলা</small>"</string>
-    <string name="revanced_language_CA">"Catalan
+    <string name="revanced_language_CA">"Catalană
 <small>Català</small>"</string>
-    <string name="revanced_language_CS">"Tchèque
+    <string name="revanced_language_CS">"Nema
 <small>Čeština</small>"</string>
-    <string name="revanced_language_DA">"Danois
+    <string name="revanced_language_DA">"Nema
 <small>Dansk</small>"</string>
-    <string name="revanced_language_DE">"Allemand
+    <string name="revanced_language_DE">"Germană
 <small>Deutsch</small>"</string>
-    <string name="revanced_language_EL">"Grec
+    <string name="revanced_language_EL">"Greacă
 <small>Ελληνικά</small>"</string>
-    <string name="revanced_language_EN">"Anglais
+    <string name="revanced_language_EN">"Engleză
 <small>English</small>"</string>
-    <string name="revanced_language_ES">"Espagnol
+    <string name="revanced_language_ES">"Spaniolă
 <small>Español</small>"</string>
-    <string name="revanced_language_ET">"Estonien
+    <string name="revanced_language_ET">"Estonă
 <small>Eesti</small>"</string>
-    <string name="revanced_language_FA">"Persan
+    <string name="revanced_language_FA">"Arabă (Iran)
 <small>فارسی</small>"</string>
-    <string name="revanced_language_FI">"Finnois
+    <string name="revanced_language_FI">"Finlandeză
 <small>Suomi</small>"</string>
-    <string name="revanced_language_FR">"Français
+    <string name="revanced_language_FR">"Franceză
 <small>Français</small>"</string>
-    <string name="revanced_language_GU">"Gujarati
+    <string name="revanced_language_GU">"Nema
 <small>ગુજરાતી</small>"</string>
-    <string name="revanced_language_HE">"Hébreu
+    <string name="revanced_language_HE">"Ivrit
 <small>עברי</small>"</string>
-    <string name="revanced_language_HI">"Hindi
+    <string name="revanced_language_HI">"Indiană
 <small>हिन्दी</small>"</string>
-    <string name="revanced_language_HR">"Croate
+    <string name="revanced_language_HR">"Croată
 <small>Hrvatski</small>"</string>
-    <string name="revanced_language_HU">"Hongrois
+    <string name="revanced_language_HU">"Magiară
 <small>Magyar</small>"</string>
-    <string name="revanced_language_ID">"Indonésien
+    <string name="revanced_language_ID">"Indoneză
 <small>Indonesia</small>"</string>
-    <string name="revanced_language_IT">"Italien
+    <string name="revanced_language_IT">"Italiană
 <small>Italiano</small>"</string>
-    <string name="revanced_language_JA">"Japonais
+    <string name="revanced_language_JA">"Japoneză
 <small>日本語</small>"</string>
-    <string name="revanced_language_KK">"Kazakh
+    <string name="revanced_language_KK">"Arabă (Kazakstan)
 <small>Қазақ тілі</small>"</string>
-    <string name="revanced_language_KO">"Coréen
+    <string name="revanced_language_KO">"Coreană
 <small>한국어</small>"</string>
-    <string name="revanced_language_LT">"Lituanien
+    <string name="revanced_language_LT">"Lituaneză
 <small>Lietuvių</small>"</string>
-    <string name="revanced_language_LV">"Letton
+    <string name="revanced_language_LV">"Lettoneană
 <small>Latviešu</small>"</string>
-    <string name="revanced_language_MK">"Macédonien
+    <string name="revanced_language_MK">"Macedoneană
 <small>Македонски</small>"</string>
-    <string name="revanced_language_MN">"Mongol
+    <string name="revanced_language_MN">"Mongolă
 <small>Монгол</small>"</string>
-    <string name="revanced_language_MR">"Marathi
+    <string name="revanced_language_MR">"Nema
 <small>मराठी</small>"</string>
-    <string name="revanced_language_MS">"Malais
+    <string name="revanced_language_MS">"Nema
 <small>Melayu</small>"</string>
-    <string name="revanced_language_MY">"Birman
+    <string name="revanced_language_MY">"Nema
 <small>ဗမာ</small>"</string>
-    <string name="revanced_language_NL">"Néerlandais
+    <string name="revanced_language_NL">"Olandeză
 <small>Nederlands</small>"</string>
-    <string name="revanced_language_OR">"Odia
+    <string name="revanced_language_OR">"Nema
 <small>ଓଡ଼ିଆ</small>"</string>
-    <string name="revanced_language_PA">"Panjabi
+    <string name="revanced_language_PA">"Nema
 <small>ਪੰਜਾਬੀ</small>"</string>
-    <string name="revanced_language_PL">"Polonais
+    <string name="revanced_language_PL">"Poloneză
 <small>Polski</small>"</string>
-    <string name="revanced_language_PT">"Portugais
+    <string name="revanced_language_PT">"Portugheză
 <small>Português</small>"</string>
-    <string name="revanced_language_RO">"Roumain
+    <string name="revanced_language_RO">"Română
 <small>Română</small>"</string>
-    <string name="revanced_language_RU">"Russe
+    <string name="revanced_language_RU">"Rusă
 <small>Română</small>"</string>
-    <string name="revanced_language_SK">"Slovaque
+    <string name="revanced_language_SK">"Slovacă
 <small>Slovenčina</small>"</string>
-    <string name="revanced_language_SQ">"Albanais
+    <string name="revanced_language_SQ">"Albaneză
 <small>Shqip</small>"</string>
-    <string name="revanced_language_SL">"Slovène
+    <string name="revanced_language_SL">"Slovenă
 <small>Slovenščina</small>"</string>
-    <string name="revanced_language_SR">"Serbe
+    <string name="revanced_language_SR">"Sârbă
 <small>Српски</small>"</string>
-    <string name="revanced_language_SV">"Suédois 
+    <string name="revanced_language_SV">"Suedeză
 <small>Svenska</small>"</string>
-    <string name="revanced_language_SW">"Swahili
+    <string name="revanced_language_SW">"Nema
 <small>Kiswahili</small>"</string>
-    <string name="revanced_language_TA">"Tamoul
+    <string name="revanced_language_TA">"Nema
 <small>தமிழ்</small>"</string>
-    <string name="revanced_language_TE">"Télougou
+    <string name="revanced_language_TE">"Nema
 <small>తెలుగు</small>"</string>
-    <string name="revanced_language_TH">"Siamois
+    <string name="revanced_language_TH">"Nema
 <small>ไทย</small>"</string>
-    <string name="revanced_language_TR">"Turc
+    <string name="revanced_language_TR">"Turcă
 <small>Türkçe</small>"</string>
-    <string name="revanced_language_UK">"Ukrainien
+    <string name="revanced_language_UK">"Rusă (Ucraina)
 <small>Українська</small>"</string>
-    <string name="revanced_language_UR">"Ourdou
+    <string name="revanced_language_UR">"Nema
 <small>اردو</small>"</string>
-    <string name="revanced_language_VI">"Vietnamien
+    <string name="revanced_language_VI">"Vietnameză
 <small>Tiếng Việt</small>"</string>
-    <string name="revanced_language_ZH">"Chinois
+    <string name="revanced_language_ZH">"Nema
 <small>中文</small>"</string>
     <!-- PreferenceScreen: Ads -->
-    <string name="revanced_preference_screen_ads_title">Publicités</string>
-    <string name="revanced_hide_end_screen_store_banner_title">Masquer la bannière de boutique de l\'écran de fin</string>
-    <string name="revanced_hide_end_screen_store_banner_summary_on">La bannière de boutique de l\'écran de fin est masquée.</string>
-    <string name="revanced_hide_end_screen_store_banner_summary_off">La bannière de boutique de l\'écran de fin est affichée.</string>
-    <string name="revanced_hide_fullscreen_ads_title">Masquer les publicités en plein écran</string>
-    <string name="revanced_hide_fullscreen_ads_summary_on">Les publicités en plein écran sont masquées.</string>
-    <string name="revanced_hide_fullscreen_ads_summary_off">Les publicités en plein écran sont affichées.</string>
-    <string name="revanced_fullscreen_ads_closed_toast">Les publicités en plein écran sont fermées.</string>
-    <string name="revanced_hide_general_ads_title">Masquer les publicités générales</string>
-    <string name="revanced_hide_general_ads_summary_on">Les publicités générales sont masquées.</string>
-    <string name="revanced_hide_general_ads_summary_off">Les publicités générales sont affichées.</string>
-    <string name="revanced_hide_merchandise_shelf_title">Masquer l\'étagère \'Effectuer des achats...\'</string>
-    <string name="revanced_hide_merchandise_shelf_summary_on">L\'étagère \'Effectuer des achats dans le magasin ...\' est masquée.</string>
-    <string name="revanced_hide_merchandise_shelf_summary_off">L\'étagère \'Effectuer des achats dans le magasin ...\'est affichée.</string>
-    <string name="revanced_hide_paid_promotion_label_title">Masquer la bannière \'Communication commerciale\'</string>
-    <string name="revanced_hide_paid_promotion_label_summary_on">La bannière \'Inclut une communication commerciale\' est masqué.</string>
-    <string name="revanced_hide_paid_promotion_label_summary_off">La bannière \'Inclut une communication commerciale\' est affiché.</string>
-    <string name="revanced_hide_player_store_shelf_title">Masquer l\'étagère des produits sur le lecteur</string>
-    <string name="revanced_hide_player_store_shelf_summary_on">L\'étagère des produits est masqué.</string>
-    <string name="revanced_hide_player_store_shelf_summary_off">L\'étagère des produits est affiché.</string>
-    <string name="revanced_hide_promotion_alert_banner_title">Masquer la bannière d\'alerte de promotion</string>
-    <string name="revanced_hide_promotion_alert_banner_summary_on">La bannière d\'alerte de promotion est masquée.</string>
-    <string name="revanced_hide_promotion_alert_banner_summary_off">La bannière d\'alerte de promotion est affichée.</string>
-    <string name="revanced_hide_self_sponsor_cards_title">Masquer les cartes autosponsorisées</string>
-    <string name="revanced_hide_self_sponsor_cards_summary_on">Les cartes autosponsorisées sont masquées.</string>
-    <string name="revanced_hide_self_sponsor_cards_summary_off">Les cartes autosponsorisées sont affichées.</string>
-    <string name="revanced_hide_video_ads_title">Masquer les publicités vidéo</string>
-    <string name="revanced_hide_video_ads_summary_on">Les publicités vidéos sont masquées.</string>
-    <string name="revanced_hide_video_ads_summary_off">Les publicités vidéos sont affichées.</string>
-    <string name="revanced_hide_view_products_title">Masquer la bannière \'Afficher les produits\'</string>
-    <string name="revanced_hide_view_products_summary_on">La bannière \'Afficher les produits\' est masquée.</string>
-    <string name="revanced_hide_view_products_summary_off">La bannière \'Afficher les produits\' est affichée.</string>
-    <string name="revanced_hide_web_search_results_title">Masquer les résultats web</string>
-    <string name="revanced_hide_web_search_results_summary_on">Les résultats web sont masqués.</string>
-    <string name="revanced_hide_web_search_results_summary_off">Les résultats web sont affichés.</string>
-    <string name="revanced_hide_get_premium_title">Masquer les pubs pour YouTube Premium</string>
-    <string name="revanced_hide_get_premium_summary_on">Les publicités pour YouTube Premium sont masquées.</string>
-    <string name="revanced_hide_get_premium_summary_off">Publicités pour YouTube Premium affichées.</string>
+        <string name="revanced_hide_end_screen_store_banner_title">Ascunde bannerul magazinului de pe ecranul de final</string>
+    <string name="revanced_hide_end_screen_store_banner_summary_on">Bannerul magazinului de pe ecranul de final este ascuns.</string>
+    <string name="revanced_hide_end_screen_store_banner_summary_off">Bannerul magazinului de pe ecranul de final este afișat.</string>
+    <string name="revanced_hide_fullscreen_ads_title">Ascunde reclamele pe ecran complet</string>
+    <string name="revanced_hide_fullscreen_ads_summary_on">Reclamele pe ecran complet sunt ascunse.</string>
+    <string name="revanced_hide_fullscreen_ads_summary_off">Reclamele pe ecran complet sunt afișate.</string>
+    <string name="revanced_fullscreen_ads_closed_toast">Reclamele pe ecran complet au fost închise.</string>
+    <string name="revanced_hide_general_ads_title">Ascunde reclamele generale</string>
+    <string name="revanced_hide_general_ads_summary_on">Reclamele generale sunt ascunse.</string>
+    <string name="revanced_hide_general_ads_summary_off">Reclamele generale sunt afișate.</string>
+    <string name="revanced_hide_merchandise_shelf_title">Ascunde raftul cu produse promoționale</string>
+    <string name="revanced_hide_merchandise_shelf_summary_on">Raftul \'Cumpără produse ...\' este ascuns.</string>
+    <string name="revanced_hide_merchandise_shelf_summary_off">Raftul \'Cumpără produse ...\' este afișat.</string>
+    <string name="revanced_hide_paid_promotion_label_title">Ascunde eticheta \'Promovare plătită\'</string>
+    <string name="revanced_hide_paid_promotion_label_summary_on">Eticheta \'Include o promovare plătită\' este ascunsă.</string>
+    <string name="revanced_hide_paid_promotion_label_summary_off">Eticheta \'Include o promovare plătită\' este afișată.</string>
+    <string name="revanced_hide_player_store_shelf_title">Ascunde raftul cu produse de sub player</string>
+    <string name="revanced_hide_player_store_shelf_summary_on">Raftul cu produse de sub player este ascuns.</string>
+    <string name="revanced_hide_player_store_shelf_summary_off">Raftul cu produse de sub player este afișat.</string>
+    <string name="revanced_hide_promotion_alert_banner_title">Ascunde bannerul de alertă promoțională</string>
+    <string name="revanced_hide_promotion_alert_banner_summary_on">Bannerul de alertă promoțională este ascuns.</string>
+    <string name="revanced_hide_promotion_alert_banner_summary_off">Bannerul de alertă promoțională este afișat.</string>
+    <string name="revanced_hide_self_sponsor_cards_title">Ascunde cardurile de autopromovare</string>
+    <string name="revanced_hide_self_sponsor_cards_summary_on">Cardurile de autopromovare sunt ascunse.</string>
+    <string name="revanced_hide_self_sponsor_cards_summary_off">Cardurile de autopromovare sunt afișate.</string>
+    <string name="revanced_hide_video_ads_title">Ascunde reclamele video</string>
+    <string name="revanced_hide_video_ads_summary_on">Reclamele video sunt ascunse.</string>
+    <string name="revanced_hide_video_ads_summary_off">Reclamele video sunt afișate.</string>
+    <string name="revanced_hide_view_products_title">Ascunde bannerul \'Vezi produsele\'</string>
+    <string name="revanced_hide_view_products_summary_on">Bannerul \'Vezi produsele\' este ascuns.</string>
+    <string name="revanced_hide_view_products_summary_off">Bannerul \'Vezi produsele\' este afișat.</string>
+    <string name="revanced_hide_web_search_results_title">Ascunde rezultatele căutării ueb</string>
+    <string name="revanced_hide_web_search_results_summary_on">Rezultatele căutării ueb sunt ascunse.</string>
+    <string name="revanced_hide_web_search_results_summary_off">Rezultatele căutării ueb sunt afișate.</string>
+    <string name="revanced_hide_get_premium_title">Ascunde reclamele YouTube Premium</string>
+    <string name="revanced_hide_get_premium_summary_on">Reclamele YouTube Premium sunt ascunse.</string>
+    <string name="revanced_hide_get_premium_summary_off">Reclamele YouTube Premium sunt afișate.</string>
     <!-- PreferenceScreen: Alternative thumbnails -->
-    <string name="revanced_preference_screen_alt_thumbnails_title">Miniatures alternatives</string>
-    <string name="revanced_alt_thumbnail_home_title">Onglet \'Accueil\'</string>
-    <string name="revanced_alt_thumbnail_player_title">Listes de lecture, recommandations</string>
-    <string name="revanced_alt_thumbnail_search_title">Résultats de recherche</string>
-    <string name="revanced_alt_thumbnail_subscriptions_title">Onglet \'Abonnements\'</string>
-    <string name="revanced_alt_thumbnail_library_title">Onglet \'Vous\'</string>
-    <string name="revanced_alt_thumbnail_options_entry_1">Miniatures originales</string>
-    <string name="revanced_alt_thumbnail_options_entry_2">DeArrow &amp; miniatures originales</string>
-    <string name="revanced_alt_thumbnail_options_entry_3">DeArrow &amp; miniatures capturées</string>
-    <string name="revanced_alt_thumbnail_options_entry_4">Méthode de capture</string>
+    <string name="revanced_preference_screen_alt_thumbnails_title">Miniaturi alternative</string>
+    <string name="revanced_alt_thumbnail_home_title">Fila \'Acasă\'</string>
+    <string name="revanced_alt_thumbnail_player_title">Liste de redare, recomandări</string>
+    <string name="revanced_alt_thumbnail_search_title">Rezultate de căutare</string>
+    <string name="revanced_alt_thumbnail_subscriptions_title">Fila \'Abonamente\'</string>
+    <string name="revanced_alt_thumbnail_library_title">Fila \'Tu\'</string>
+    <string name="revanced_alt_thumbnail_options_entry_1">Miniaturi originale</string>
+    <string name="revanced_alt_thumbnail_options_entry_2">DeArrow &amp; miniaturi originale</string>
+    <string name="revanced_alt_thumbnail_options_entry_3">DeArrow &amp; miniaturi capturate</string>
+    <string name="revanced_alt_thumbnail_options_entry_4">Metodă de captură</string>
     <string name="revanced_alt_thumbnail_dearrow_about_title">DeArrow</string>
-    <string name="revanced_alt_thumbnail_dearrow_about_summary">"DeArrow fournit des miniatures pour les vidéos YouTube. Ces miniatures sont souvent plus pertinentes que celles fournies par YouTube.
+    <string name="revanced_alt_thumbnail_dearrow_about_summary">"DeArrow oferă miniaturi pentru videoclipurile YouTube. Aceste miniaturi sunt adesea mai relevante decât cele furnizate de YouTube.
 
-Si activée, l'URL des vidéos sont envoyées au serveur API et aucune autre donnée n'est envoyée. Si une vidéo n'a pas de miniatures DeArrow, l'original ou une capture sera affichés.
+Dacă opțiunea este activată, URL-urile videoclipurilor sunt trimise către serverul API, fără a se trimite alte date. Dacă un videoclip nu are miniaturi DeArrow, va fi afișată miniatura originală sau o captură.
 
-Cliquez ici pour en savoir plus sur DeArrow."</string>
+Apăsați aici pentru a afla mai multe despre DeArrow."</string>
+
     <string name="revanced_alt_thumbnail_dearrow_connection_toast_title">Afficher un message si l\'API est indisponible</string>
     <string name="revanced_alt_thumbnail_dearrow_connection_toast_summary_on">Affiche un message si DeArrow est indisponible.</string>
     <string name="revanced_alt_thumbnail_dearrow_connection_toast_summary_off">N\'affiche pas de message si DeArrow est indisponible.</string>

@@ -15,7 +15,7 @@ val materialYouPatch = resourcePatch(
     MATERIALYOU.summary,
     false,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         sharedThemePatch,

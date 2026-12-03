@@ -32,7 +32,7 @@ val youtubeMusicActionsPatch = bytecodePatch(
     HOOK_YOUTUBE_MUSIC_ACTIONS.title,
     HOOK_YOUTUBE_MUSIC_ACTIONS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

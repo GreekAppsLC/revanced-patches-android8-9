@@ -24,7 +24,7 @@ val visualPreferencesIconsPatch = resourcePatch(
     VISUAL_PREFERENCES_ICONS_FOR_YOUTUBE.title,
     VISUAL_PREFERENCES_ICONS_FOR_YOUTUBE.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

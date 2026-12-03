@@ -13,7 +13,7 @@ val gradientLoadingScreenPatch = bytecodePatch(
     null,
     ENABLE_GRADIENT_LOADING_SCREEN.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

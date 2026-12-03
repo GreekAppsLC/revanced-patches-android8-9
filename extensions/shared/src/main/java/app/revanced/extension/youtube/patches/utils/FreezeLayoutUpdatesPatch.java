@@ -53,6 +53,23 @@ public class FreezeLayoutUpdatesPatch {
         }
         return original;
     }
+        public static String filterConfigValue(String key, String original) {
+        if (key == null) {
+            return original;
+        }
+        switch (key) {
+            case "com.google.android.libraries.youtube.innertube.hot_config_group":
+                return getHotConfigGroup(original);
+            case "com.google.android.libraries.youtube.innertube.hot_hash_data":
+                return getHotHashData(original);
+            case "com.google.android.libraries.youtube.innertube.cold_config_group":
+                return getColdConfigGroup(original);
+            case "com.google.android.libraries.youtube.innertube.cold_hash_data":
+                return getColdHashData(original);
+            default:
+                return original;
+        }
+    }
 
     /*
     public static long getHotStoredTimestamp(long original) {

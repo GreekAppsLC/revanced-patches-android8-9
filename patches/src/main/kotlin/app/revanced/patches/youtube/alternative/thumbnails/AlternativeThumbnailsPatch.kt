@@ -18,7 +18,7 @@ val alternativeThumbnailsPatch = bytecodePatch(
     ALTERNATIVE_THUMBNAILS.title,
     ALTERNATIVE_THUMBNAILS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         cronetImageUrlHookPatch(true),

@@ -65,8 +65,10 @@ internal val eCatcherFingerprint = legacyFingerprint(
     opcodes = listOf(Opcode.NEW_ARRAY),
     strings = listOf("ECatcher disabled: level: %s, category: %s, message: %s"),
     customFingerprint = { method, _ ->
-        method.parameterTypes.contains("Lj$/util/function/Function;")
-    },
+    method.parameterTypes.any {
+        it == "Lj$/util/function/Function;" || it == "Ljava/util/function/Function;"
+    }
+},
 )
 
 internal val primesApiFingerprint = legacyFingerprint(

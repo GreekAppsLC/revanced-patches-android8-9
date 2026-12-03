@@ -55,7 +55,7 @@ val swipeControlsPatch = bytecodePatch(
     SWIPE_CONTROLS.title,
     SWIPE_CONTROLS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         mainActivityResolvePatch,

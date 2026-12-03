@@ -66,7 +66,7 @@ val changeHeaderPatch = resourcePatch(
     CUSTOM_HEADER_FOR_YOUTUBE.summary,
     false,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

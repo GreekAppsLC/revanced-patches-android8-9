@@ -227,7 +227,7 @@ internal enum class PatchList(
     ),
     SETTINGS_FOR_YOUTUBE(
         "Settings for YouTube",
-        "Applies mandatory patches to implement ReVanced Extended settings into the application."
+        "Applies mandatory patches to implement GreeceTube settings into the application."
     ),
     SHORTS_COMPONENTS(
         "Shorts components",
@@ -288,5 +288,9 @@ internal enum class PatchList(
     ADD_MISSING_RESOURCES(
         "Add missing resources",
         "Add missing resources to prevent crashes in 17.34.36. Currently, only a few resources are supported. Also, replace missing drawables with a transparent image to prevent crashes."
+    ),
+    DISABLE_CAIRO_ICONS(
+        "Disable Cairo icons",
+        "Adds an option to restore classic solid vector icons and Shorts action icons on YouTube 20.26.46."
     )
 }

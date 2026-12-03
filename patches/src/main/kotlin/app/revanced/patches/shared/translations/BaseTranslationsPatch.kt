@@ -186,6 +186,15 @@ private fun ResourcePatchContext.copyStringsXml(
                 inputStream,
                 resourceDirectory.resolve("$directory/strings.xml")
             )
+                    if (language == "bg-rBG") {
+            val bgFile = resourceDirectory.resolve("values-bg-rBG-v21/strings.xml")
+            if (bgFile.exists()) {
+                listOf("values-ro-v21", "values-sr-v21").forEach { fallbackDir ->
+                    val targetDir = resourceDirectory.resolve(fallbackDir)
+                    if (!targetDir.isDirectory) targetDir.mkdirs()
+                    bgFile.copyTo(targetDir.resolve("strings.xml"), overwrite = true)
+                }
+            }
         }
     }
 }

@@ -1,81 +1,64 @@
 package app.revanced.patches.youtube.general.layoutupdates
 
 import app.revanced.patcher.extensions.InstructionExtensions.addInstructions
+import app.revanced.patcher.extensions.InstructionExtensions.instructions
 import app.revanced.patcher.patch.bytecodePatch
 import app.revanced.patches.youtube.utils.compatibility.Constants.COMPATIBLE_PACKAGE
 import app.revanced.patches.youtube.utils.extension.Constants.UTILS_PATH
 import app.revanced.patches.youtube.utils.patch.PatchList.FREEZE_LAYOUT_UPDATES
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
-import app.revanced.util.fingerprint.matchOrThrow
-import app.revanced.util.indexOfFirstInstructionOrThrow
+import app.revanced.util.fingerprint.classDefOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val EXTENSION_CLASS_DESCRIPTOR = "$UTILS_PATH/FreezeLayoutUpdatesPatch;"
+private const val EXTENSION_CLASS_DESCRIPTOR =
+    "$UTILS_PATH/FreezeLayoutUpdatesPatch;"
 
 @Suppress("unused")
 val freezeLayoutUpdatesPatch = bytecodePatch(
-    FREEZE_LAYOUT_UPDATES.title,
-    FREEZE_LAYOUT_UPDATES.summary
+    name = FREEZE_LAYOUT_UPDATES.title,
+    description = FREEZE_LAYOUT_UPDATES.summary,
 ) {
     compatibleWith(COMPATIBLE_PACKAGE)
 
     dependsOn(settingsPatch)
 
     execute {
-        hotConfigPreferenceFingerprint.matchOrThrow().let { match ->
-            match.method.apply {
-                val hotConfigGroupResultIndex = match.stringMatches!!.first().index - 1
-                addInstructions(
-                    hotConfigGroupResultIndex + 1,
+        val configClass = configFlushFingerprint.classDefOrThrow()
+
+        configClass.methods.forEach { method ->
+            val putStringIndices = method.instructions.mapIndexedNotNull { index, instruction ->
+                if (instruction.opcode != Opcode.INVOKE_INTERFACE) return@mapIndexedNotNull null
+                val reference = (instruction as? FiveRegisterInstruction)
+                    ?.let { (it as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)?.reference as? MethodReference }
+                    ?: return@mapIndexedNotNull null
+
+                if (
+                    reference.definingClass == "Landroid/content/SharedPreferences\$Editor;" &&
+                    reference.name == "putString" &&
+                    reference.parameterTypes == listOf("Ljava/lang/String;", "Ljava/lang/String;")
+                ) {
+                    index
+                } else {
+                    null
+                }
+            }
+
+            // Iterate in reverse so inserting instructions doesn't shift earlier indices
+            putStringIndices.asReversed().forEach { index ->
+                val invokeInstruction = method.instructions[index] as FiveRegisterInstruction
+                val keyRegister = invokeInstruction.registerD
+                val valueRegister = invokeInstruction.registerE
+
+                method.addInstructions(
+                    index,
                     """
-                        invoke-static {v5}, $EXTENSION_CLASS_DESCRIPTOR->getHotConfigGroup(Ljava/lang/String;)Ljava/lang/String;
-                        move-result-object v5
+                        invoke-static {v$keyRegister, v$valueRegister}, $EXTENSION_CLASS_DESCRIPTOR->filterConfigValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$valueRegister
                     """
                 )
-
-                val hotStoredTimestampResultIndex = indexOfFirstInstructionOrThrow(hotConfigGroupResultIndex, Opcode.MOVE_RESULT_WIDE)
-                /* This looks like not necessary.
-                addInstructions(hotStoredTimestampResultIndex + 1,
-                    """
-                        invoke-static {v10, v11}, $EXTENSION_CLASS_DESCRIPTOR->getHotStoredTimestamp(J)J
-                        move-result-wide v10
-                    """)
-                 */
-
-                val hotHashDataResultIndex = indexOfFirstInstructionOrThrow(hotStoredTimestampResultIndex, Opcode.INVOKE_INTERFACE) + 1
-                addInstructions(hotHashDataResultIndex + 1,
-                    """
-                        invoke-static {v2}, $EXTENSION_CLASS_DESCRIPTOR->getHotHashData(Ljava/lang/String;)Ljava/lang/String;
-                        move-result-object v2
-                    """)
-            }
-        }
-
-        coldConfigPreferenceFingerprint.matchOrThrow().let { match ->
-            match.method.apply {
-                val coldHashDataResultIndex = match.stringMatches!![2].index + 3
-                addInstructions(coldHashDataResultIndex + 1,
-                    """
-                        invoke-static {v0}, $EXTENSION_CLASS_DESCRIPTOR->getColdHashData(Ljava/lang/String;)Ljava/lang/String;
-                        move-result-object v0
-                    """)
-
-                val coldConfigGroupResultIndex = match.stringMatches!![0].index + 3
-                addInstructions(coldConfigGroupResultIndex + 1,
-                    """
-                        invoke-static {v1}, $EXTENSION_CLASS_DESCRIPTOR->getColdConfigGroup(Ljava/lang/String;)Ljava/lang/String;
-                        move-result-object v1
-                    """)
-
-                /* This looks like not necessary.
-                val coldStoredTimestampResultIndex = indexOfFirstInstructionOrThrow(Opcode.MOVE_RESULT_WIDE)
-                addInstructions(coldStoredTimestampResultIndex + 1,
-                    """
-                        invoke-static {v6, v7}, $EXTENSION_CLASS_DESCRIPTOR->getColdStoredTimestamp(J)J
-                        move-result-wide v6
-                    """)
-                 */
             }
         }
 

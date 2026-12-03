@@ -59,6 +59,7 @@ public class Settings extends BaseSettings {
     // public static final BooleanSetting FREEZE_LAYOUT_UPDATES_TIMESTAMP = new BooleanSetting("revanced_freeze_layout_updates_timestamp", FALSE, true, parent(FREEZE_LAYOUT_UPDATES));
     // public static final LongSetting FROZEN_HOT_STORED_TIMESTAMP = new LongSetting("revanced_frozen_hot_stored_timestamp", -1L);
     // public static final LongSetting FROZEN_COLD_STORED_TIMESTAMP = new LongSetting("revanced_cold_stored_timestamp", -1L);
+    public static final BooleanSetting DISABLE_CAIRO_ICONS = new BooleanSetting("revanced_disable_cairo_icons", FALSE, true);
 
     // PreferenceScreen: Ads
     public static final BooleanSetting HIDE_END_SCREEN_STORE_BANNER = new BooleanSetting("revanced_hide_end_screen_store_banner", TRUE, true);

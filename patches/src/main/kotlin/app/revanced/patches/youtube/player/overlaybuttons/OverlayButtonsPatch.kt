@@ -68,7 +68,7 @@ val overlayButtonsPatch = resourcePatch(
     OVERLAY_BUTTONS.title,
     OVERLAY_BUTTONS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         overlayButtonsBytecodePatch,

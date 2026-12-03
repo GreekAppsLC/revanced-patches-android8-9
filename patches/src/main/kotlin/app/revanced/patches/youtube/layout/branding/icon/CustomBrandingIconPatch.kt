@@ -98,7 +98,7 @@ val customBrandingIconPatch = resourcePatch(
     CUSTOM_BRANDING_ICON_FOR_YOUTUBE.title,
     CUSTOM_BRANDING_ICON_FOR_YOUTUBE.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,
@@ -134,141 +134,7 @@ val customBrandingIconPatch = resourcePatch(
 
     val restoreOldSplashAnimationOption = false
 
-    execute {
-        // Check patch options first.
-        var appIcon = appIconOption
-            .underBarOrThrow()
-
-        val appIconResourcePath = "youtube/branding/$appIcon"
-
-        // Check if a custom path is used in the patch options.
-        if (!availableIcon.containsValue(appIcon)) {
-            appIcon = appIconOption.valueOrThrow()
-            val copiedFiles = copyFile(
-                launcherIconResourceGroups,
-                appIcon,
-                "Invalid app icon path: $appIcon. Does not apply patches."
-            )
-            if (copiedFiles)
-                updatePatchStatusIcon("custom")
-        } else {
-            // Change launcher icon.
-            launcherIconResourceGroups.let { resourceGroups ->
-                resourceGroups.forEach {
-                    copyResources("$appIconResourcePath/launcher", it)
-                }
-            }
-
-            // Change monochrome icon.
-            arrayOf(
-                ResourceGroup(
-                    "drawable",
-                    "$ADAPTIVE_ICON_MONOCHROME_FILE_NAME.xml"
-                )
-            ).forEach { resourceGroup ->
-                copyResources("$appIconResourcePath/monochrome", resourceGroup)
-            }
-
-            // Change splash icon.
-            if (changeSplashIconOption == true) {
-                if (!is_19_17_or_greater) {
-                    splashIconResourceGroups.let { resourceGroups ->
-                        resourceGroups.forEach {
-                            copyResources("$appIconResourcePath/splash", it)
-                        }
-                    }
-
-                    document("res/values/styles.xml").use { document ->
-                        val resourcesNode =
-                            document.getElementsByTagName("resources").item(0) as Element
-                        val childNodes = resourcesNode.childNodes
-
-                        for (i in 0 until childNodes.length) {
-                            val node = childNodes.item(i) as? Element ?: continue
-                            val nodeAttributeName = node.getAttribute("name")
-                            if (nodeAttributeName.startsWith("Theme.YouTube.Launcher")) {
-                                val style = document.createElement("style")
-                                style.setAttribute("name", nodeAttributeName)
-                                style.setAttribute("parent", "@style/Base.Theme.YouTube.Launcher")
-
-                                resourcesNode.removeChild(node)
-                                resourcesNode.appendChild(style)
-                            }
-                        }
-                    }
-                } else {
-                    printWarn("\"Change splash icons\" is not supported in this version. Use YouTube 19.16.39 or earlier.")
-                }
-            }
-
-            // Change splash screen.
-            if (restoreOldSplashAnimationOption == true) {
-                restoreOldSplashAnimationIncluded = true
-
-                oldSplashAnimationResourceGroups.let { resourceGroups ->
-                    resourceGroups.forEach {
-                        copyResources("$appIconResourcePath/splash", it)
-                    }
-                }
-
-                val styleList = mutableListOf(
-                    Pair(
-                        "Base.Theme.YouTube.Launcher",
-                        "@style/Theme.AppCompat.DayNight.NoActionBar"
-                    ),
-                )
-
-                if (is_19_32_or_greater) {
-                    styleList += listOf(
-                        Pair(
-                            "Theme.YouTube.Home",
-                            "@style/Base.V27.Theme.YouTube.Home"
-                        ),
-                    )
-                }
-
-                styleList.forEach { (nodeAttributeName, nodeAttributeParent) ->
-                    document("res/values-v31/styles.xml").use { document ->
-                        val resourcesNode =
-                            document.getElementsByTagName("resources").item(0) as Element
-
-                        val style = document.createElement("style")
-                        style.setAttribute("name", nodeAttributeName)
-                        style.setAttribute("parent", nodeAttributeParent)
-
-                        val splashScreenAnimatedIcon = document.createElement("item")
-                        splashScreenAnimatedIcon.setAttribute(
-                            "name",
-                            "android:windowSplashScreenAnimatedIcon"
-                        )
-                        splashScreenAnimatedIcon.textContent = "@drawable/avd_anim"
-
-                        // Deprecated in Android 13+
-                        val splashScreenAnimationDuration = document.createElement("item")
-                        splashScreenAnimationDuration.setAttribute(
-                            "name",
-                            "android:windowSplashScreenAnimationDuration"
-                        )
-                        splashScreenAnimationDuration.textContent =
-                            if (appIcon.startsWith("revancify"))
-                                "1500"
-                            else
-                                "1000"
-
-                        style.appendChild(splashScreenAnimatedIcon)
-                        style.appendChild(splashScreenAnimationDuration)
-
-                        resourcesNode.appendChild(style)
-                    }
-                }
-
-                getBytecodeContext().apply {
-                    updatePatchStatus(PATCH_STATUS_CLASS_DESCRIPTOR, "OldSplashAnimation")
-                }
-            }
-
-            updatePatchStatusIcon(appIcon)
-        }
+    execute { return@execute }
 
         CUSTOM_BRANDING_ICON_FOR_YOUTUBE.included = true
 

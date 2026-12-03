@@ -10,10 +10,7 @@ import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
 
 // Array of supported translations, each represented by its language code.
-private val SUPPORTED_TRANSLATIONS = setOf(
-    "ar", "bg-rBG", "de-rDE", "el-rGR", "es-rES", "fr-rFR", "hu-rHU", "id-rID", "in", "it-rIT", "ja-rJP",
-    "ko-rKR", "pl-rPL", "pt-rBR", "ru-rRU", "tr-rTR", "uk-rUA", "vi-rVN", "zh-rCN", "zh-rTW"
-)
+private val SUPPORTED_TRANSLATIONS = setOf("bg-rBG", "el-rGR")
 
 @Suppress("unused")
 val translationsPatch = resourcePatch(
@@ -45,7 +42,7 @@ val translationsPatch = resourcePatch(
 
     val selectedStringResources by stringOption(
         key = "selectedStringResources",
-        default = APP_LANGUAGES.joinToString(", "),
+        default = "ro, sr, bg, el, en-rCA",
         title = "String resources to keep",
         description = """
             A list of string resources to be kept, separated by commas.

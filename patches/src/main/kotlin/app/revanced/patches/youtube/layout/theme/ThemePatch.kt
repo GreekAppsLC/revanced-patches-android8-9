@@ -26,7 +26,7 @@ val themePatch = resourcePatch(
     val whiteColor = "@android:color/white"
 
     val availableDarkTheme = mapOf(
-        "Amoled Black" to #FF1C1714,
+        "Amoled Black" to "#FF1C1714",
         "Classic (Old YouTube)" to "#FF212121",
         "Catppuccin (Mocha)" to "#FF181825",
         "Dark Pink" to "#FF290025",
@@ -38,7 +38,7 @@ val themePatch = resourcePatch(
     )
 
     val availableLightTheme = mapOf(
-        "White" to #fffff6db,
+        "White" to "#fffff6db",
         "Classic (Old YouTube)" to whiteColor,
         "Catppuccin (Latte)" to "#FFE6E9EF",
         "Light Pink" to "#FFFCCFF3",

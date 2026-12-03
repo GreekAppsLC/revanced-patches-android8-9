@@ -4,6 +4,7 @@ import app.revanced.patcher.extensions.InstructionExtensions.addInstructionsWith
 import app.revanced.patcher.extensions.InstructionExtensions.getInstruction
 import app.revanced.patcher.patch.bytecodePatch
 import app.revanced.patcher.patch.resourcePatch
+import app.revanced.patcher.patch.ResourcePatch
 import app.revanced.patcher.util.smali.ExternalLabel
 import app.revanced.patches.youtube.utils.compatibility.Constants.COMPATIBLE_PACKAGE
 import app.revanced.patches.youtube.utils.patch.PatchList.ADD_MISSING_RESOURCES
@@ -270,7 +271,7 @@ private val addMissingResourcesBytecodePatch = bytecodePatch {
 }
 
 @Suppress("unused")
-val addMissingResourcesPatch = resourcePatch(
+val addMissingResourcesPatch: ResourcePatch = resourcePatch(
     name = ADD_MISSING_RESOURCES.title,
     description = ADD_MISSING_RESOURCES.summary,
 ) {
@@ -293,7 +294,7 @@ val addMissingResourcesPatch = resourcePatch(
         document("res/values/drawables.xml").use { document ->
             val resourcesNode = document.getElementsByTagName("resources").item(0)
 
-            val baseAliases = mapOf(
+            val baseAliases: Map<String, String> = mapOf(
                 "ic_right_like_off_shadowed" to "@drawable/quantum_ic_thumb_up_white_24",
                 "ic_right_like_on_shadowed" to "@drawable/quantum_ic_thumb_up_white_24",
                 "ic_right_dislike_off_shadowed" to "@drawable/quantum_ic_thumb_down_white_24",
@@ -309,7 +310,7 @@ val addMissingResourcesPatch = resourcePatch(
             )
 
             // On 19.x, also alias 20.x Shorts Cairo 28dp/32dp drawables back to 19.x solid white icons
-            val shortsCairoAliases = if (isVersion19) {
+            val shortsCairoAliases: Map<String, String> = if (isVersion19) {
                 mapOf(
                     "youtube_shorts_like_outline_32dp" to "@drawable/ic_right_like_off_shadowed",
                     "youtube_shorts_like_fill_32dp" to "@drawable/ic_right_like_on_shadowed",

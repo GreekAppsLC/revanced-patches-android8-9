@@ -71,15 +71,16 @@ private val spoofAppVersionBytecodePatch = bytecodePatch(
                         getReference<MethodReference>()?.name == "setImageDrawable"
             } + 1
 
-            addInstructionsWithLabels(
-                insertIndex, """
-                    if-eqz v$insertRegister, :ignore
-                    """, ExternalLabel("ignore", getInstruction(jumpIndex))
-            } catch (_: Exception) {
+    addInstructionsWithLabels(
+        insertIndex,
+        """
+            if-eqz v$insertRegister, :ignore
+        """,
+        ExternalLabel("ignore", getInstruction(jumpIndex))
+    )
+} catch (_: Exception) {
 }
-        }
-    }
-
+}
 }
 
 @Suppress("unused")

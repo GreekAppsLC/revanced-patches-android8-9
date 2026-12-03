@@ -134,16 +134,15 @@ val customBrandingIconPatch = resourcePatch(
 
     val restoreOldSplashAnimationOption = false
 
-    execute { return@execute }
-
-        CUSTOM_BRANDING_ICON_FOR_YOUTUBE.included = true
+    execute {
+        CUSTOM_BRANDING_ICON_FOR_YOUTUBE.included = false
 
         // region fix app icon
 
         if (!is_19_34_or_greater) {
             return@execute
         }
-        if (appIcon == "youtube") {
+        if (appIconOption == "youtube") {
             return@execute
         }
 
@@ -155,6 +154,5 @@ val customBrandingIconPatch = resourcePatch(
         )
 
         // endregion
-
     }
 }

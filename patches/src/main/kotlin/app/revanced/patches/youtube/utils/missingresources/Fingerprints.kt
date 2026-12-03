@@ -14,18 +14,21 @@ internal val navigationBarGetDrawableFingerprint = legacyFingerprint(
     }
 )
 
+internal var isVersion19 = false
+
 internal val iconTypeForNumberFingerprint = legacyFingerprint(
     name = "iconTypeForNumberFingerprint",
     accessFlags = AccessFlags.PUBLIC or AccessFlags.STATIC,
     parameters = listOf("I"),
     customFingerprint = { methodDef, classDef ->
-        methodDef.name == "a" &&
-            methodDef.returnType == classDef.type &&
-            (
-                classDef.type == "Lavfc;" || // 20.26.46
-                classDef.type == "Lapuu;" || // 19.11.36
-                classDef.type == "Lappi;" || // 19.07.40
-                classDef.type == "Laplm;"    // 19.05.36
-            )
+        val is19 = classDef.type == "Lapuu;" || // 19.11.36
+            classDef.type == "Lappi;" ||       // 19.07.40
+            classDef.type == "Laplm;"          // 19.05.36
+        if (methodDef.name == "a" && methodDef.returnType == classDef.type && (is19 || classDef.type == "Lavfc;")) {
+            isVersion19 = is19
+            true
+        } else {
+            false
+        }
     }
 )

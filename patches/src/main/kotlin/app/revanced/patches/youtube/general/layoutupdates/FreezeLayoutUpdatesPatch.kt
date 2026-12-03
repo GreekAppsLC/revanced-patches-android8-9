@@ -8,7 +8,7 @@ import app.revanced.patches.youtube.utils.extension.Constants.UTILS_PATH
 import app.revanced.patches.youtube.utils.patch.PatchList.FREEZE_LAYOUT_UPDATES
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
-import app.revanced.util.fingerprint.classDefOrThrow
+import app.revanced.util.fingerprint.matchOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -26,7 +26,7 @@ val freezeLayoutUpdatesPatch = bytecodePatch(
     dependsOn(settingsPatch)
 
     execute {
-        val configClass = configFlushFingerprint.classDefOrThrow()
+        val configClass = proxy(configFlushFingerprint.matchOrThrow().classDef).mutableClass
 
         configClass.methods.forEach { method ->
             val putStringIndices = method.instructions.mapIndexedNotNull { index, instruction ->

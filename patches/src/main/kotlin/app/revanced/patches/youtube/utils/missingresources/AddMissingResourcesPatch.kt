@@ -35,7 +35,7 @@ private val addMissingResourcesBytecodePatch = bytecodePatch {
         }
 
         // Remap Cairo IconType enum IDs back to classic vector IconType IDs
-        if (packageMetadata.versionName.startsWith("19.")) {
+        if (isVersion19) {
             iconTypeForNumberFingerprint.methodOrThrow().apply {
             addInstructionsWithLabels(
                 0,
@@ -309,7 +309,7 @@ val addMissingResourcesPatch = resourcePatch(
             )
 
             // On 19.x, also alias 20.x Shorts Cairo 28dp/32dp drawables back to 19.x solid white icons
-            val shortsCairoAliases = if (packageMetadata.versionName.startsWith("19.")) {
+            val shortsCairoAliases = if (isVersion19) {
                 mapOf(
                     "youtube_shorts_like_outline_32dp" to "@drawable/ic_right_like_off_shadowed",
                     "youtube_shorts_like_fill_32dp" to "@drawable/ic_right_like_on_shadowed",
@@ -371,4 +371,3 @@ val addMissingResourcesPatch = resourcePatch(
         addPreference(ADD_MISSING_RESOURCES)
 
     }
-}

@@ -793,6 +793,10 @@ public final class app/revanced/patches/youtube/misc/backgroundplayback/Backgrou
 	public static final fun getBackgroundPlaybackPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
 }
 
+public final class app/revanced/patches/youtube/misc/cairo/DisableCairoIconsPatchKt {
+	public static final fun getDisableCairoIconsPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
+}
+
 public final class app/revanced/patches/youtube/misc/codecs/OpusCodecPatchKt {
 	public static final fun getOpusCodecPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
 }
@@ -819,10 +823,6 @@ public final class app/revanced/patches/youtube/misc/share/ShareSheetPatchKt {
 
 public final class app/revanced/patches/youtube/misc/tracking/SanitizeUrlQueryPatchKt {
 	public static final fun getSanitizeUrlQueryPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
-}
-
-public final class app/revanced/patches/youtube/misc/cairo/DisableCairoIconsPatchKt {
-	public static final fun getDisableCairoIconsPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
 }
 
 public final class app/revanced/patches/youtube/misc/watchhistory/WatchHistoryPatchKt {

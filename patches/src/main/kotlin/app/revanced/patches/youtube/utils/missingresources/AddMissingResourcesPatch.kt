@@ -35,7 +35,7 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
                 ExternalLabel("original", getInstruction(0))
             )
         }
-
+}
         // Remap Cairo IconType enum IDs back to classic vector IconType IDs
         if (isVersion19) {
             iconTypeForNumberFingerprint.methodOrThrow().apply {
@@ -373,3 +373,4 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
         addPreference(ADD_MISSING_RESOURCES)
 
     }
+}

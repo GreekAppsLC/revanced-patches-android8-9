@@ -821,6 +821,10 @@ public final class app/revanced/patches/youtube/misc/tracking/SanitizeUrlQueryPa
 	public static final fun getSanitizeUrlQueryPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
 }
 
+public final class app/revanced/patches/youtube/misc/cairo/DisableCairoIconsPatchKt {
+	public static final fun getDisableCairoIconsPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
+}
+
 public final class app/revanced/patches/youtube/misc/watchhistory/WatchHistoryPatchKt {
 	public static final fun getWatchHistoryPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
 }

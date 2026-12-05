@@ -368,6 +368,5 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
  *   const/16 p0, 0x124
  *   goto :original
  */
-        // endregion
-    )
+    // endregion
 }

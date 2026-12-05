@@ -369,3 +369,5 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
  *   goto :original
  */
         // endregion
+    )
+}

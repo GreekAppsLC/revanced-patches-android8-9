@@ -462,7 +462,11 @@ public class ReVancedPreferenceFragment extends PreferenceFragment {
         }
 
         // Initialize a list to hold preferences of the current group
-        List<Preference> currentGroupPreferences = groupedPreferences.computeIfAbsent(groupKey, k -> new ArrayList<>());
+        List<Preference> currentGroupPreferences = groupedPreferences.get(groupKey);
+        if (currentGroupPreferences == null) {
+            currentGroupPreferences = new ArrayList<>();
+            groupedPreferences.put(groupKey, currentGroupPreferences);
+        }
 
         for (int i = 0; i < preferenceGroup.getPreferenceCount(); i++) {
             Preference preference = preferenceGroup.getPreference(i);
@@ -475,8 +479,14 @@ public class ReVancedPreferenceFragment extends PreferenceFragment {
             // Store dependencies
             if (preference.getDependency() != null) {
                 String dependencyKey = preference.getDependency();
-                dependencyMap.computeIfAbsent(dependencyKey, k -> new ArrayList<>()).add(preference);
+                List<Preference> dependents = dependencyMap.get(dependencyKey);
+                if (dependents == null) {
+                    dependents = new ArrayList<>();
+                    dependencyMap.put(dependencyKey, dependents);
+                }
+                dependents.add(preference);
             }
+
 
             // Recursively handle nested PreferenceGroups
             if (preference instanceof PreferenceGroup nestedGroup) {

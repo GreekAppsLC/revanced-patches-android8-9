@@ -79,7 +79,7 @@ val videoPlaybackPatch = bytecodePatch(
     VIDEO_PLAYBACK.title,
     VIDEO_PLAYBACK.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

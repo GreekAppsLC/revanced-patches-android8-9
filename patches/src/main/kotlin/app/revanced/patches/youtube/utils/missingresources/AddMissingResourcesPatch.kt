@@ -272,9 +272,9 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
 }
 
 @Suppress("unused")
-val addMissingResourcesPatch: ResourcePatch = resourcePatch(
-    name = ADD_MISSING_RESOURCES.title,
-    description = ADD_MISSING_RESOURCES.summary,
+val addMissingResourcesPatch = resourcePatch(
+    ADD_MISSING_RESOURCES.title,
+    ADD_MISSING_RESOURCES.summary,
 ) {
     compatibleWith(COMPATIBLE_PACKAGE)
 
@@ -284,16 +284,10 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
     )
 
     execute {
-        copyResources(
-            "addmissingresources",
-            ResourceGroup(
-                "drawable",
-                "ic_waveform_elements.xml",
-            )
-        )
 
+        // region set some aliases
         document("res/values/drawables.xml").use { document ->
-            val resourcesNode = document.getElementsByTagName("resources").item(0)
+            val rootNode = document.documentElement
 
             val baseAliases: Map<String, String> = mapOf(
                 "ic_right_like_off_shadowed" to "@drawable/quantum_ic_thumb_up_white_24",
@@ -364,7 +358,17 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
  *   goto :original
  */
         // endregion
-}
+
+        // region add resources
+
+        copyResources(
+            "addmissingresources",
+            ResourceGroup("drawable", "ic_waveform_elements.xml")
+        )
+
+        // endregion
+
         addPreference(ADD_MISSING_RESOURCES)
+
     }
 }

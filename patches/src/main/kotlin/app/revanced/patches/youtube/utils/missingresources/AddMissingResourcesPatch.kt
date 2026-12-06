@@ -230,7 +230,7 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
                     :content_cut
                     const/16 p0, 0x240
                     goto :original
-                    
+
                     :likes_playlist
                     const/16 p0, 0x10
                     goto :original
@@ -297,7 +297,7 @@ val addMissingResourcesPatch = resourcePatch(
                 "ic_right_dislike_off_shadowed" to "@drawable/quantum_ic_thumb_down_white_24",
                 "ic_right_dislike_on_shadowed" to "@drawable/quantum_ic_thumb_down_white_24",
                 "ic_right_comment_shadowed" to "@drawable/yt_fill_message_bubble_right_black_24",
-                "ic_right_share_shadowed" to "@drawable/quantum_ic_share_white_24",
+                "ic_right_share_shadowed" to "@drawable/button_color_transparent_background",
                 "ic_remix_filled_white_shadowed" to "@drawable/ic_remix_filled_white_24",
                 "yt_outline_thumb_up_black_18" to "@drawable/quantum_ic_thumb_up_white_16",
                 "yt_outline_thumb_up_black_24" to "@drawable/quantum_ic_thumb_up_white_24",

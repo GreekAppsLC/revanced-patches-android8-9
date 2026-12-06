@@ -159,11 +159,16 @@ public class GeneralPatch {
     private static String[] accountMenuBlockList;
 
     static {
-        accountMenuBlockList = Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS.get().split("\\n");
+        String[] rawList = Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS.get().split("\\n");
         // Some settings should not be hidden.
-        accountMenuBlockList = Arrays.stream(accountMenuBlockList)
-                .filter(item -> !Objects.equals(item, str("settings")))
-                .toArray(String[]::new);
+        java.util.List<String> filteredList = new java.util.ArrayList<>(rawList.length);
+        String settingsString = str("settings");
+        for (String item : rawList) {
+            if (!Objects.equals(item, settingsString)) {
+                filteredList.add(item);
+            }
+        }
+        accountMenuBlockList = filteredList.toArray(new String[0]);
     }
 
     /**

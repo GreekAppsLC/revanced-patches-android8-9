@@ -229,6 +229,8 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
 
                     :content_cut
                     const/16 p0, 0x240
+                    goto :original
+                    
                     :likes_playlist
                     const/16 p0, 0x10
                     goto :original
@@ -270,7 +272,7 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
         }
     }
 }
-
+}
 @Suppress("unused")
 val addMissingResourcesPatch = resourcePatch(
     ADD_MISSING_RESOURCES.title,
@@ -338,7 +340,7 @@ val addMissingResourcesPatch = resourcePatch(
                     setAttribute("type", "drawable")
                     textContent = target
                 }
-                resourcesNode.appendChild(item)
+                rootNode.appendChild(item)
             }
         }
 /*

@@ -417,7 +417,12 @@ public class ReturnYouTubeDislikePatch {
     private static final List<WeakReference<TextView>> shortsTextViewRefs = new ArrayList<>();
 
     private static void clearRemovedShortsTextViews() {
-        shortsTextViewRefs.removeIf(ref -> ref.get() == null);
+        java.util.Iterator<WeakReference<TextView>> itr = shortsTextViewRefs.iterator();
+        while (itr.hasNext()) {
+            if (itr.next().get() == null) {
+                itr.remove();
+            }
+        }
     }
 
     /**

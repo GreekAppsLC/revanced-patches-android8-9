@@ -42,7 +42,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
@@ -100,9 +99,11 @@ val spoofStreamingDataPatch = bytecodePatch(
             )
         ) {
             val getFormatsFieldIndex = indexOfGetFormatsFieldInstruction(this)
-            val emptyRegister = 5
+            val longMaxValueIndex = indexOfLongMaxValueInstruction(this, getFormatsFieldIndex)
+            val longMaxValueRegister =
+                getInstruction<OneRegisterInstruction>(longMaxValueIndex).registerA
             val videoIdIndex =
-                indexOfFirstInstructionOrThrow {
+                indexOfFirstInstructionOrThrow(longMaxValueIndex) {
                     val reference = getReference<FieldReference>()
                     opcode == Opcode.IGET_OBJECT &&
                             reference?.type == "Ljava/lang/String;" &&
@@ -114,22 +115,17 @@ val spoofStreamingDataPatch = bytecodePatch(
             val videoIdReference =
                 getInstruction<ReferenceInstruction>(videoIdIndex).reference
 
-            val iteratorIndex = indexOfFirstInstructionOrThrow {
-                opcode == Opcode.INVOKE_INTERFACE &&
-                        getReference<MethodReference>()?.name == "iterator"
-            }
-
             addInstructions(
-                iteratorIndex + 2, """
+                longMaxValueIndex + 1, """
                     # Get video id.
-                    iget-object v$emptyRegister, v$definingClassRegister, $videoIdReference
+                    iget-object v$longMaxValueRegister, v$definingClassRegister, $videoIdReference
                     
                     # Override approxDurationMs.
-                    invoke-static { v$emptyRegister }, $EXTENSION_CLASS_DESCRIPTOR->getApproxDurationMs(Ljava/lang/String;)J
-                    # (17.34.36) Ignore the result for now.
-                    # move-result-wide v$emptyRegister
+                    invoke-static { v$longMaxValueRegister }, $EXTENSION_CLASS_DESCRIPTOR->getApproxDurationMs(Ljava/lang/String;)J
+                    move-result-wide v$longMaxValueRegister
                     """
             )
+            removeInstruction(longMaxValueIndex)
 
             getInstruction<ReferenceInstruction>(getFormatsFieldIndex).reference
         }

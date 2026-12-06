@@ -364,7 +364,6 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
  *   goto :original
  */
         // endregion
-        
         addPreference(ADD_MISSING_RESOURCES)
     }
 }

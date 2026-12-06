@@ -415,7 +415,7 @@ public class ReturnYouTubeDislike {
             }
             return fetch;
         }
-    }
+    
 
     /**
      * Should be called if the user changes dislikes appearance settings.

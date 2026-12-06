@@ -24,7 +24,7 @@ internal val byteBufferFingerprint = legacyFingerprint(
     accessFlags = AccessFlags.PUBLIC or AccessFlags.FINAL,
     parameters = listOf("I", "Ljava/nio/ByteBuffer;"),
     opcodes = listOf(
-        Opcode.INVOKE_VIRTUAL,
+        null,
         Opcode.IF_EQZ,
         Opcode.IPUT,
         null,
@@ -53,7 +53,7 @@ internal val emptyComponentsFingerprint = legacyFingerprint(
     returnType = "L",
     accessFlags = AccessFlags.PUBLIC or AccessFlags.FINAL,
     opcodes = listOf(
-        Opcode.INVOKE_VIRTUAL,
+        null,
         Opcode.INVOKE_STATIC_RANGE,
         Opcode.MOVE_RESULT_OBJECT,
         Opcode.IGET_OBJECT,

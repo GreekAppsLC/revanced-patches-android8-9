@@ -9,7 +9,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_VIDEO_UTILS_CLASS_DESCRIPTOR =
     "$EXTENSION_PATH/utils/VideoUtils;"
-    compatibleWith("com.google.android.youtube"("17.34.36"))
+
 val pipStateHookPatch = bytecodePatch(
     description = "pipStateHookPatch",
 ) {

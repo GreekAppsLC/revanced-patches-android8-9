@@ -10,7 +10,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 val controlsOverlayConfigPatch = bytecodePatch(
     description = "controlsOverlayConfigPatch"
 ) {
-    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
         /**
          * Added in YouTube v18.39.41

@@ -9,8 +9,6 @@ import app.revanced.util.fingerprint.methodOrThrow
 private const val EXTENSION_CLASS_DESCRIPTOR =
     "$UTILS_PATH/LottieAnimationViewPatch;"
 
-    compatibleWith("com.google.android.youtube"("17.34.36"))
-
 val lottieAnimationViewHookPatch = bytecodePatch(
     description = "lottieAnimationViewHookPatch",
 ) {

@@ -7,7 +7,6 @@ import app.revanced.util.fingerprint.resolvable
 val cfBottomUIPatch = bytecodePatch(
     description = "cfBottomUIPatch"
 ) {
-    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
         /**
          * This issue only affects some versions of YouTube.

@@ -13,7 +13,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private lateinit var recyclerViewTreeObserverMutableMethod: MutableMethod
 private var recyclerViewTreeObserverInsertIndex = 0
-    compatibleWith("com.google.android.youtube"("17.34.36"))
+
 val recyclerViewTreeObserverPatch = bytecodePatch(
     description = "recyclerViewTreeObserverPatch"
 ) {

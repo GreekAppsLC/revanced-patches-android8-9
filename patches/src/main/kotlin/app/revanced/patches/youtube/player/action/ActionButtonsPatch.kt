@@ -38,7 +38,7 @@ val actionButtonsPatch = bytecodePatch(
     HIDE_ACTION_BUTTONS.title,
     HIDE_ACTION_BUTTONS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

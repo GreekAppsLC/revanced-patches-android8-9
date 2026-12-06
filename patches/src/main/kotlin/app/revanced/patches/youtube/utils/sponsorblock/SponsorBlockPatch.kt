@@ -199,7 +199,7 @@ val sponsorBlockPatch = resourcePatch(
     SPONSORBLOCK.title,
     SPONSORBLOCK.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         playerControlsPatch,

@@ -25,7 +25,7 @@ val changeStartPagePatch = bytecodePatch(
     CHANGE_START_PAGE.title,
     CHANGE_START_PAGE.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

@@ -24,7 +24,7 @@ val feedFlyoutMenuPatch = bytecodePatch(
     HIDE_FEED_FLYOUT_MENU.title,
     HIDE_FEED_FLYOUT_MENU.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         sharedResourceIdPatch,

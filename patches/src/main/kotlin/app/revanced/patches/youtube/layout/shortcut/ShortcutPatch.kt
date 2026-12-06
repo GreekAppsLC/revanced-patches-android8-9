@@ -17,7 +17,7 @@ val shortcutPatch = resourcePatch(
     HIDE_SHORTCUTS.summary,
     false,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

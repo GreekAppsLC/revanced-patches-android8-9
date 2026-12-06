@@ -183,7 +183,7 @@ val snackBarComponentsPatch = resourcePatch(
     SNACK_BAR_COMPONENTS.title,
     SNACK_BAR_COMPONENTS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

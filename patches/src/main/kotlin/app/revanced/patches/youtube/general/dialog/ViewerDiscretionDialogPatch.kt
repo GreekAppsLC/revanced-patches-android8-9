@@ -13,7 +13,7 @@ val viewerDiscretionDialogPatch = bytecodePatch(
     REMOVE_VIEWER_DISCRETION_DIALOG.title,
     REMOVE_VIEWER_DISCRETION_DIALOG.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         baseViewerDiscretionDialogPatch(

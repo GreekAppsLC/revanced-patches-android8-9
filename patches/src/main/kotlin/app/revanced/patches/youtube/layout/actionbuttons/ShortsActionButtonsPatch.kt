@@ -36,7 +36,7 @@ val shortsActionButtonsPatch = resourcePatch(
     CUSTOM_SHORTS_ACTION_BUTTONS.summary,
     use = false,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

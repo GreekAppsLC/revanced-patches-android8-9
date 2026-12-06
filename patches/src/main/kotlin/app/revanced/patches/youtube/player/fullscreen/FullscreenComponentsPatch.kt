@@ -72,7 +72,7 @@ val fullscreenComponentsPatch = bytecodePatch(
     FULLSCREEN_COMPONENTS.title,
     FULLSCREEN_COMPONENTS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

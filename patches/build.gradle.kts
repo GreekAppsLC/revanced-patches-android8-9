@@ -2,12 +2,12 @@ group = "app.revanced"
 
 patches {
     about {
-        name = "YouTube ReVanced for Android 6-7"
-        description = "RVX Patches for YouTube 17.34.36"
-        source = "https://github.com/kitadai31/revanced-patches-android6-7"
-        author = "kitadai31"
-        contact = "https://github.com/kitadai31"
-        website = "https://github.com/kitadai31"
+        name = "GreeceTube for Android 8-9"
+        description = "Greek Patches for YouTube 20.26.46"
+        source = "https://github.com/GreekAppsLC/revanced-patches-android8-9"
+        author = "Borsec22"
+        contact = "https://github.com/Borsec22"
+        website = "https://github.com/Borsec22"
         license = "GNU General Public License v3.0"
     }
 }
@@ -46,15 +46,6 @@ kotlin {
     }
 }
 
-publishing {
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/inotia00/revanced-patches")
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
+tasks.withType<Sign>().configureEach {
+    enabled = false
 }

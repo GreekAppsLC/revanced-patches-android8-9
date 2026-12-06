@@ -347,11 +347,6 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
                 resourcesNode.appendChild(item)
             }
         }
-
-        addPreference(ADD_MISSING_RESOURCES)
-    }
-}
-
 /*
  * Inactive 16.40.36 Legacy PivotBar Mappings (saved for backporting to 16.40.36):
  *   0x45  -> :tab_library   # 69  TAB_ACCOUNT -> 68 TAB_LIBRARY (0x44)
@@ -369,4 +364,7 @@ val addMissingResourcesPatch: ResourcePatch = resourcePatch(
  *   goto :original
  */
     // endregion
+}
+        addPreference(ADD_MISSING_RESOURCES)
+    }
 }

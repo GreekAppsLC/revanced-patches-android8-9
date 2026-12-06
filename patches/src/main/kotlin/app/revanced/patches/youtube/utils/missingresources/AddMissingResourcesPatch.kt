@@ -12,8 +12,8 @@ import app.revanced.patches.youtube.utils.patch.PatchList.ADD_MISSING_RESOURCES
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
 import app.revanced.util.ResourceGroup
-import app.revanced.patches.shared.misc.mapping.ResourceType
-import app.revanced.patches.shared.misc.mapping.getResourceId
+import app.revanced.patches.shared.mapping.ResourceType
+import app.revanced.patches.shared.mapping.getResourceId
 import app.revanced.util.copyResources
 import app.revanced.util.fingerprint.methodOrThrow
 

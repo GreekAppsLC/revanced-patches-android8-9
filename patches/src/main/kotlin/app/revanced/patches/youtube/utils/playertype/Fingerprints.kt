@@ -20,7 +20,6 @@ internal val browseIdClassFingerprint = legacyFingerprint(
     parameters = listOf("Ljava/lang/Object;", "L"),
     strings = listOf("VL")
 )
-
 internal val playerTypeFingerprint = legacyFingerprint(
     name = "playerTypeFingerprint",
     returnType = "V",

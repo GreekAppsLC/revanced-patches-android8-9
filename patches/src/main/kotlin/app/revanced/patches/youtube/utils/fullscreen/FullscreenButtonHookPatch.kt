@@ -36,7 +36,7 @@ val fullscreenButtonHookPatch = bytecodePatch(
         sharedExtensionPatch,
         versionCheckPatch,
     )
-
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
         fun getParameters(): Pair<MutableMethod, String> {
             nextGenWatchLayoutFullscreenModeFingerprint.methodOrThrow().apply {

@@ -44,7 +44,7 @@ val playerButtonsPatch = bytecodePatch(
     HIDE_PLAYER_BUTTONS.title,
     HIDE_PLAYER_BUTTONS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         castButtonPatch,

@@ -20,7 +20,7 @@ val splashAnimationPatch = bytecodePatch(
     null,
     DISABLE_SPLASH_ANIMATION.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         sharedResourceIdPatch,

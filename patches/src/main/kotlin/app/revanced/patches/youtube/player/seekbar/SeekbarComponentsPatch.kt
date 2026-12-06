@@ -107,7 +107,7 @@ val seekbarComponentsPatch = bytecodePatch(
     SEEKBAR_COMPONENTS.title,
     SEEKBAR_COMPONENTS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         drawableColorHookPatch,

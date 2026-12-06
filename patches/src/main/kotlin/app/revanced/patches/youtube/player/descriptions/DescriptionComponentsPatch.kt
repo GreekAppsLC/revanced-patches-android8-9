@@ -40,7 +40,7 @@ val descriptionComponentsPatch = bytecodePatch(
     DESCRIPTION_COMPONENTS.title,
     DESCRIPTION_COMPONENTS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

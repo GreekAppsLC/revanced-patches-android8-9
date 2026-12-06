@@ -51,7 +51,7 @@ private val playerControlsBytecodePatch = bytecodePatch(
         versionCheckPatch,
         fullscreenButtonHookPatch,
     )
-
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
 
         // region patch for hook player controls visibility

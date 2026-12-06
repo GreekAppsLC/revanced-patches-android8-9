@@ -29,7 +29,7 @@ val ambientModeSwitchPatch = bytecodePatch(
     null,
     AMBIENT_MODE_CONTROL.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

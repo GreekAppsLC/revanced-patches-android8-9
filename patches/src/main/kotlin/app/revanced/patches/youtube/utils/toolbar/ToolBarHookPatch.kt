@@ -29,7 +29,7 @@ val toolBarHookPatch = bytecodePatch(
     description = "toolBarHookPatch"
 ) {
     dependsOn(sharedResourceIdPatch)
-
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
         toolBarButtonFingerprint.methodOrThrow().apply {
             val getDrawableIndex = indexOfGetDrawableInstruction(this)

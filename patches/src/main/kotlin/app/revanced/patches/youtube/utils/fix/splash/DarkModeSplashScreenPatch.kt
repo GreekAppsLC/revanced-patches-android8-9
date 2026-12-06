@@ -20,6 +20,8 @@ val darkModeSplashScreenPatch = resourcePatch(
 ) {
     dependsOn(versionCheckPatch)
 
+    compatibleWith("com.google.android.youtube"("17.34.36"))
+    
     finalize {
         if (!is_19_32_or_greater) {
             return@finalize

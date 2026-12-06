@@ -20,6 +20,7 @@ import app.revanced.patches.youtube.utils.fix.cairo.cairoFragmentPatch
 import app.revanced.patches.youtube.utils.fix.playbackspeed.playbackSpeedWhilePlayingPatch
 import app.revanced.patches.youtube.utils.fix.splash.darkModeSplashScreenPatch
 import app.revanced.patches.youtube.utils.mainactivity.mainActivityResolvePatch
+import app.revanced.patches.youtube.utils.missingresources.addMissingResourcesPatch
 import app.revanced.patches.youtube.utils.patch.PatchList.SETTINGS_FOR_YOUTUBE
 import app.revanced.patches.youtube.utils.playservice.versionCheckPatch
 import app.revanced.patches.youtube.utils.resourceid.sharedResourceIdPatch
@@ -56,6 +57,7 @@ private val settingsBytecodePatch = bytecodePatch(
         sharedExtensionPatch,
         sharedResourceIdPatch,
         mainActivityResolvePatch,
+        addMissingResourcesPatch,
         versionCheckPatch,
     )
 

@@ -14,6 +14,8 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 val doubleBackToClosePatch = bytecodePatch(
     description = "doubleBackToClosePatch"
+
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 ) {
     execute {
         fun MutableMethod.injectScrollView(

@@ -35,7 +35,7 @@ val playlistPatch = bytecodePatch(
         videoInformationPatch,
         authHookPatch,
     )
-
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
         // Open the queue manager by pressing and holding the back button.
         getMainActivityMethod("onKeyLongPress")

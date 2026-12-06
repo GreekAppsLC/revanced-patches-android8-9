@@ -31,7 +31,7 @@ val changeTogglePatch = bytecodePatch(
     null,
     CHANGE_PLAYER_FLYOUT_MENU_TOGGLES.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

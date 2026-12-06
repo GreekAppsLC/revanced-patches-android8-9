@@ -9,6 +9,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 val swipeRefreshPatch = bytecodePatch(
     description = "swipeRefreshPatch"
 ) {
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
 
         swipeRefreshLayoutFingerprint.matchOrThrow().let {

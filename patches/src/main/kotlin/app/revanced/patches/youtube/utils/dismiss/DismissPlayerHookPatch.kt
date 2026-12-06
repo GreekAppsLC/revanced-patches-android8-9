@@ -30,7 +30,9 @@ val dismissPlayerHookPatch = bytecodePatch(
     description = "dismissPlayerHookPatch"
 ) {
     dependsOn(sharedExtensionPatch)
-
+    
+    compatibleWith("com.google.android.youtube"("17.34.36"))
+    
     execute {
         dismissPlayerOnClickListenerFingerprint.methodOrThrow().apply {
             val literalIndex =

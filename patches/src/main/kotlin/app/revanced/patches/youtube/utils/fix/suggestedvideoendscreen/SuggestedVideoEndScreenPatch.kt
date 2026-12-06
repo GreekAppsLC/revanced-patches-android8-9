@@ -18,6 +18,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 val suggestedVideoEndScreenPatch = bytecodePatch(
     description = "suggestedVideoEndScreenPatch"
 ) {
+    compatibleWith("com.google.android.youtube"("17.34.36"))
     execute {
 
         /**

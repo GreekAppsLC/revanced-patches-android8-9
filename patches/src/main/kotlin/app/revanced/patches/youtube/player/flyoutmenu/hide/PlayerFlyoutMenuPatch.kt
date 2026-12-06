@@ -40,7 +40,7 @@ val playerFlyoutMenuPatch = bytecodePatch(
     HIDE_PLAYER_FLYOUT_MENU.title,
     HIDE_PLAYER_FLYOUT_MENU.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

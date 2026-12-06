@@ -22,7 +22,7 @@ val hapticFeedbackPatch = bytecodePatch(
     DISABLE_HAPTIC_FEEDBACK.title,
     DISABLE_HAPTIC_FEEDBACK.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(settingsPatch)
 

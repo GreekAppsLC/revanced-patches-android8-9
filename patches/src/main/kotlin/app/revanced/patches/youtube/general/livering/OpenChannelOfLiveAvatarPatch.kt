@@ -62,7 +62,7 @@ val openChannelOfLiveAvatarPatch = bytecodePatch(
     CHANGE_LIVE_RING_CLICK_ACTION.title,
     CHANGE_LIVE_RING_CLICK_ACTION.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         settingsPatch,

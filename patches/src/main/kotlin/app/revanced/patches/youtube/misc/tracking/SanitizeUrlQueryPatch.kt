@@ -12,7 +12,7 @@ val sanitizeUrlQueryPatch = bytecodePatch(
     SANITIZE_SHARING_LINKS.title,
     SANITIZE_SHARING_LINKS.summary,
 ) {
-    compatibleWith(COMPATIBLE_PACKAGE)
+    compatibleWith("com.google.android.youtube"("17.34.36"))
 
     dependsOn(
         baseSanitizeUrlQueryPatch,

@@ -39,7 +39,7 @@ val textComponentPatch = bytecodePatch(
         spannableStringBuilderFingerprint.methodOrThrow().apply {
             spannedMethod = this
             spannedIndex = indexOfSpannableStringInstruction(this)
-            spannedRegister = 1
+            spannedRegister = getInstruction<FiveRegisterInstruction>(spannedIndex).registerC
             spannedContextRegister =
                 getInstruction<OneRegisterInstruction>(spannedIndex + 1).registerA
 
@@ -53,7 +53,13 @@ val textComponentPatch = bytecodePatch(
             )
         }
 
-        textComponentContextFingerprint.methodOrThrow().apply {
+        textComponentContextFingerprint.methodOrThrow(textComponentConstructorFingerprint).apply {
+    textComponentMethod = this
+    val conversionContextFieldIndex = indexOfFirstInstructionOrThrow {
+        getReference<FieldReference>()?.type == "Ljava/util/Map;"
+    } - 1
+    val conversionContextFieldReference =
+        getInstruction<ReferenceInstruction>(conversionContextFieldIndex).reference
             textComponentMethod = this
 
             // ~ YouTube 19.32.xx
@@ -87,12 +93,11 @@ val textComponentPatch = bytecodePatch(
 
             addInstructions(
                 insertIndex, """
-                    # p5 is Loay;->c:Loga; (conversionContext)
-                    # it was passed from Loay;->c(Ldmf;)Ldmb;
-                    move-object/from16 v$textComponentContextRegister, p5
+                    move-object/from16 v$textComponentContextRegister, p0
+                    iget-object v$textComponentContextRegister, v$textComponentContextRegister, $conversionContextFieldReference
                     """
             )
-            textComponentIndex = insertIndex + 1
+            textComponentIndex = insertIndex + 2
         }
     }
 }

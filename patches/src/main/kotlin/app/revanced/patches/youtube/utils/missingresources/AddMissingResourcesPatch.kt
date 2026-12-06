@@ -12,30 +12,26 @@ import app.revanced.patches.youtube.utils.patch.PatchList.ADD_MISSING_RESOURCES
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
 import app.revanced.util.ResourceGroup
+import app.revanced.patches.shared.misc.mapping.ResourceType
+import app.revanced.patches.shared.misc.mapping.getResourceId
 import app.revanced.util.copyResources
 import app.revanced.util.fingerprint.methodOrThrow
 
 private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
     execute {
         // Hook navigation bar getDrawable to resolve button_color_transparent_background dynamically when p1 == 0
+        val transparentBgId = getResourceId(ResourceType.DRAWABLE, "button_color_transparent_background")
         navigationBarGetDrawableFingerprint.methodOrThrow().apply {
             addInstructionsWithLabels(
-                0,
-                """
-                    if-nez p1, :original
-                    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-                    move-result-object v0
-                    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-                    move-result-object v1
-                    const-string v2, "button_color_transparent_background"
-                    const-string v3, "drawable"
-                    invoke-virtual {v0, v2, v3, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-                    move-result p1
-                """,
-                ExternalLabel("original", getInstruction(0))
-            )
-        }
-
+            0,
+            """
+                if-nez p1, :original
+                const p1, $transparentBgId
+            """,
+        ExternalLabel("original", getInstruction(0))
+        )
+    }
+ 
         // Remap Cairo IconType enum IDs back to classic vector IconType IDs
         if (isVersion19) {
             iconTypeForNumberFingerprint.methodOrThrow().apply {

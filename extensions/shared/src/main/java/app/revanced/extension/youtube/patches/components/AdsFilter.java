@@ -137,6 +137,12 @@ public final class AdsFilter extends Filter {
                 "horizontal_shelf.eml"
         );
 
+        final StringFilterGroup shortsSaveButton = new StringFilterGroup(
+                null,
+                "reel_save_button",
+                "shorts_save_button"
+        );
+
         playerShoppingShelfBuffer = new ByteArrayFilterGroup(
                 Settings.HIDE_PLAYER_STORE_SHELF,
                 "shopping_item_card_list.eml"
@@ -145,7 +151,8 @@ public final class AdsFilter extends Filter {
         addPathCallbacks(
                 generalAdsPath,
                 playerShoppingShelf,
-                viewProducts
+                viewProducts,
+                shortsSaveButton
         );
     }
 

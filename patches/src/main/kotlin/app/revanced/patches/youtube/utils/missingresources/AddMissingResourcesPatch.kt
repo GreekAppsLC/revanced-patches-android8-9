@@ -97,11 +97,11 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
                     goto :original
 
                     :tab_home
-                    const/16 p0, 0x68
+                    const/16 p0, 0x41
                     goto :original
 
                     :tab_subscriptions
-                    const/16 p0, 0x6c
+                    const/16 p0, 0x42
                     goto :original
 
                     :tab_activity

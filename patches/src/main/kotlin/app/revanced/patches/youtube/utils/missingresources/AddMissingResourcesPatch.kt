@@ -33,9 +33,10 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
     }
  
         // Remap Cairo IconType enum IDs back to classic vector IconType IDs
+        val iconTypeMethod = iconTypeForNumberFingerprint.methodOrThrow()
         if (isVersion19) {
-            iconTypeForNumberFingerprint.methodOrThrow().apply {
-            addInstructionsWithLabels(
+            iconTypeMethod.apply {
+                addInstructionsWithLabels(
                 0,
                 """
                     sparse-switch p0, :cairo_switch

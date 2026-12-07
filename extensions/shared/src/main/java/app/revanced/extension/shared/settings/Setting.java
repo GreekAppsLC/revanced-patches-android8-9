@@ -129,9 +129,6 @@ public abstract class Setting<T> {
      */
     @NonNull
     private static List<Setting<?>> allLoadedSettingsSorted() {
-        if (isSDKAbove(24)) {
-            SETTINGS.sort(Comparator.comparing((Setting<?> o) -> o.key));
-        } else {
             //noinspection ComparatorCombinators
             Collections.sort(SETTINGS, (o1, o2) -> o1.key.compareTo(o2.key));
         }

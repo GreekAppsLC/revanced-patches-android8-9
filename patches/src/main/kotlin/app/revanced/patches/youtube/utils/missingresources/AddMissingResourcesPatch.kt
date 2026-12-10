@@ -45,8 +45,8 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
                     :cairo_switch
                     .sparse-switch
                         0x47e -> :premium_standalone    # 1150 PREMIUM_STANDALONE_CAIRO -> 741
-                        0x482 -> :tab_home              # 1154 TAB_HOME_CAIRO -> 65
-                        0x483 -> :tab_subscriptions     # 1155 TAB_SUBSCRIPTIONS_CAIRO -> 66
+                        0x482 -> :tab_home              # 1154 TAB_HOME_CAIRO -> 406 PIVOT_HOME
+                        0x483 -> :tab_subscriptions     # 1155 TAB_SUBSCRIPTIONS_CAIRO -> 408 PIVOT_SUBSCRIPTIONS
                         0x484 -> :tab_activity          # 1156 TAB_ACTIVITY_CAIRO -> 355
                         0x485 -> :tab_shorts            # 1157 TAB_SHORTS_CAIRO -> 776
                         0x486 -> :account_circle        # 1158 ACCOUNT_CIRCLE_CAIRO -> 239
@@ -97,11 +97,11 @@ private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
                     goto :original
 
                     :tab_home
-                    const/16 p0, 0x41
+                    const/16 p0, 0x196
                     goto :original
 
                     :tab_subscriptions
-                    const/16 p0, 0x42
+                    const/16 p0, 0x198
                     goto :original
 
                     :tab_activity

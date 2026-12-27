@@ -8,7 +8,7 @@ See [[How to build]](https://github.com/kitadai31/revanced-patches-android6-7/wi
 Other information is also available on [[documentations]](https://github.com/kitadai31/revanced-patches-android6-7/wiki) (GitHub Wiki).
 
 ## About
-The last YouTube app that supports Android 8-9 is **20.26.46**. (or 20.07.39)  
+The last YouTube app that supports Android 8-9 is **20.26.46**. (or 20.26.40)  
 However, the latest GreeceTube Patches doesn't support YouTube 20.26.46.
 
 By using this fork, you can patch YouTube 20.26.46, and you can use GreeceTube on Android 8 or 9.

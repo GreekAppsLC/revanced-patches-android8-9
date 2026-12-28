@@ -358,7 +358,6 @@ val spoofStreamingDataPatch = bytecodePatch(
                         ONESIE_ENCRYPTION_ALTERNATIVE_FEATURE_FLAG,
                         "$EXTENSION_CLASS_DESCRIPTOR->skipResponseEncryption(Z)Z"
                 )
-            }
 
                 }
             }

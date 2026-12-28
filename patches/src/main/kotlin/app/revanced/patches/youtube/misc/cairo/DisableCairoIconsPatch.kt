@@ -6,9 +6,11 @@ import app.revanced.patcher.patch.resourcePatch
 import app.revanced.patches.youtube.utils.compatibility.Constants.YOUTUBE_PACKAGE_NAME
 import app.revanced.patches.youtube.utils.extension.Constants.MISC_PATH
 import app.revanced.patches.youtube.utils.missingresources.iconTypeForNumberFingerprint
+import app.revanced.patches.youtube.utils.missingresources.lithoDrawableResolverFingerprint
 import app.revanced.patches.youtube.utils.patch.PatchList.DISABLE_CAIRO_ICONS
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
+import app.revanced.util.fingerprint.matchOrNull
 import app.revanced.util.fingerprint.methodOrThrow
 
 private const val EXTENSION_CLASS_DESCRIPTOR =
@@ -23,6 +25,17 @@ private val disableCairoIconsBytecodePatch = bytecodePatch {
                 move-result p0
             """
         )
+
+        lithoDrawableResolverFingerprint.matchOrNull()?.let {
+            val drawableStrIndex = it.stringMatches!!.first().index
+            it.method.addInstructions(
+                drawableStrIndex,
+                """
+                    invoke-static {p1}, $EXTENSION_CLASS_DESCRIPTOR->remapDrawableName(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object p1
+                """
+            )
+        }
     }
 }
 

@@ -10,7 +10,6 @@ public final class DisableCairoIconsPatch {
 
     private static final SparseIntArray ICON_TYPE_MAP = new SparseIntArray();
     private static SparseIntArray DRAWABLE_ID_MAP;
-    private static final java.util.Map<String, String> DRAWABLE_NAME_MAP = new java.util.HashMap<>();
 
     static {
         ICON_TYPE_MAP.put(1150, 741);  // PREMIUM_STANDALONE_CAIRO -> PREMIUM_STANDALONE
@@ -78,32 +77,12 @@ public final class DisableCairoIconsPatch {
             putDrawable(map, "youtube_shorts_share_outline_28dp", "ic_right_share_shadowed");
             putDrawable(map, "youtube_shorts_remix_outline_32dp", "ic_remix_filled_white_shadowed");
             putDrawable(map, "youtube_shorts_remix_outline_28dp", "ic_remix_filled_white_shadowed");
-                        // Navigation bar & top bar Cairo icons
-            putDrawable(map, "yt_fill_home_cairo_black_24", "yt_fill_home_black_24");
-            putDrawable(map, "yt_outline_home_cairo_black_24", "yt_outline_home_black_24");
-            putDrawable(map, "yt_fill_subscriptions_cairo_black_24", "yt_fill_subscriptions_black_24");
-            putDrawable(map, "yt_outline_subscriptions_cairo_black_24", "yt_outline_subscriptions_black_24");
-            putDrawable(map, "yt_fill_youtube_shorts_cairo_black_24", "yt_fill_youtube_shorts_black_24");
-            putDrawable(map, "yt_outline_youtube_shorts_cairo_black_24", "yt_outline_youtube_shorts_black_24");
-            putDrawable(map, "yt_fill_bell_cairo_black_24", "yt_fill_bell_black_24");
-            putDrawable(map, "yt_outline_bell_cairo_black_24", "yt_outline_bell_black_24");
-            putDrawable(map, "yt_outline_search_cairo_black_24", "reel_search_bold_24dp");
-            putDrawable(map, "yt_outline_overflow_vertical_cairo_black_24", "reel_more_vertical_bold_24dp");
-            putDrawable(map, "yt_fill_chromecast_cairo_black_24", "yt_fill_chromecast_black_24");
-            putDrawable(map, "yt_outline_chromecast_cairo_black_24", "yt_outline_chromecast_black_24");
-            putDrawable(map, "yt_fill_compass_cairo_black_24", "yt_fill_compass_black_24");
-            putDrawable(map, "yt_outline_compass_cairo_black_24", "yt_outline_compass_black_24");
-            putDrawable(map, "yt_outline_gear_cairo_black_24", "yt_outline_gear_black_24");
-            putDrawable(map, "yt_outline_share_cairo_black_24", "yt_outline_share_black_24");
-            putDrawable(map, "yt_outline_arrow_left_cairo_black_24", "yt_outline_arrow_left_white_24");
-            putDrawable(map, "ic_youtube_shorts_24_cairo", "ic_youtube_shorts_24");
             DRAWABLE_ID_MAP = map;
         }
         return DRAWABLE_ID_MAP;
     }
 
     private static void putDrawable(SparseIntArray map, String cairoName, String classicName) {
-        DRAWABLE_NAME_MAP.put(cairoName, classicName);
         int cairoId = ResourceUtils.getIdentifier(cairoName, ResourceType.DRAWABLE);
         int classicId = ResourceUtils.getIdentifier(classicName, ResourceType.DRAWABLE);
         if (cairoId != 0 && classicId != 0) {
@@ -123,22 +102,5 @@ public final class DisableCairoIconsPatch {
             return drawableId;
         }
         return getDrawableMap().get(drawableId, drawableId);
-    }
-    public static String remapDrawableName(String name) {
-        if (!Settings.DISABLE_CAIRO_ICONS.get() || name == null) {
-            return name;
-        }
-        getDrawableMap();
-        String mapped = DRAWABLE_NAME_MAP.get(name);
-        if (mapped != null) {
-            return mapped;
-        }
-        if (name.contains("_cairo")) {
-            String fallback = name.replace("_cairo", "");
-            if (ResourceUtils.getIdentifier(fallback, ResourceType.DRAWABLE) != 0) {
-                return fallback;
-            }
-        }
-        return name;
     }
 }

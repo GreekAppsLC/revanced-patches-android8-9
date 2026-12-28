@@ -3,8 +3,6 @@ package app.revanced.patches.youtube.utils.missingresources
 import app.revanced.util.fingerprint.legacyFingerprint
 import app.revanced.util.or
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 internal val navigationBarGetDrawableFingerprint = legacyFingerprint(
     name = "getDrawableFingerprint",
@@ -43,20 +41,5 @@ internal val iconTypeForNumberFingerprint = legacyFingerprint(
         } else {
             false
         }
-    }
-)
-
-internal val lithoDrawableResolverFingerprint = legacyFingerprint(
-    name = "lithoDrawableResolverFingerprint",
-    accessFlags = AccessFlags.PUBLIC or AccessFlags.STATIC,
-    returnType = "I",
-    parameters = listOf("Landroid/content/Context;", "L"),
-    strings = listOf("drawable"),
-    customFingerprint = { methodDef, _ ->
-        methodDef.implementation?.instructions?.any {
-            it.opcode == Opcode.INVOKE_VIRTUAL &&
-                (it as? ReferenceInstruction)?.reference.toString() ==
-                "Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I"
-        } == true
     }
 )

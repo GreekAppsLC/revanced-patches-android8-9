@@ -31,6 +31,7 @@ import app.revanced.util.findInstructionIndicesReversedOrThrow
 import app.revanced.util.findMethodOrThrow
 import app.revanced.util.fingerprint.definingClassOrThrow
 import app.revanced.util.fingerprint.injectLiteralInstructionBooleanCall
+import app.revanced.util.fingerprint.matchOrNull
 import app.revanced.util.fingerprint.matchOrThrow
 import app.revanced.util.fingerprint.methodOrThrow
 import app.revanced.util.getReference
@@ -352,7 +353,7 @@ val spoofStreamingDataPatch = bytecodePatch(
                     "$EXTENSION_CLASS_DESCRIPTOR->usePlaybackStartFeatureFlag(Z)Z"
                 )
 
-                if (is_20_10_or_greater && onesieEncryptionAlternativeFeatureFlagFingerprint.result != null) {
+                if (is_20_10_or_greater && onesieEncryptionAlternativeFeatureFlagFingerprint.matchOrNull() != null) {
                     onesieEncryptionAlternativeFeatureFlagFingerprint.injectLiteralInstructionBooleanCall(
                         ONESIE_ENCRYPTION_ALTERNATIVE_FEATURE_FLAG,
                         "$EXTENSION_CLASS_DESCRIPTOR->skipResponseEncryption(Z)Z"

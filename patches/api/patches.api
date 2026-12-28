@@ -794,7 +794,7 @@ public final class app/revanced/patches/youtube/misc/backgroundplayback/Backgrou
 }
 
 public final class app/revanced/patches/youtube/misc/cairo/DisableCairoIconsPatchKt {
-	public static final fun getDisableCairoIconsPatch ()Lapp/revanced/patcher/patch/BytecodePatch;
+	public static final fun getDisableCairoIconsPatch ()Lapp/revanced/patcher/patch/ResourcePatch;
 }
 
 public final class app/revanced/patches/youtube/misc/codecs/OpusCodecPatchKt {

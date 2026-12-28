@@ -352,11 +352,13 @@ val spoofStreamingDataPatch = bytecodePatch(
                     "$EXTENSION_CLASS_DESCRIPTOR->usePlaybackStartFeatureFlag(Z)Z"
                 )
 
-                if (is_20_10_or_greater) {
+                if (is_20_10_or_greater && onesieEncryptionAlternativeFeatureFlagFingerprint.result != null) {
                     onesieEncryptionAlternativeFeatureFlagFingerprint.injectLiteralInstructionBooleanCall(
                         ONESIE_ENCRYPTION_ALTERNATIVE_FEATURE_FLAG,
                         "$EXTENSION_CLASS_DESCRIPTOR->skipResponseEncryption(Z)Z"
-                    )
+                )
+            }
+
                 }
             }
 

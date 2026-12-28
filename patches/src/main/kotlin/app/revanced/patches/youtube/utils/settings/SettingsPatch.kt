@@ -269,6 +269,30 @@ val settingsPatch = resourcePatch(
                 }
             }
         }
+        
+        /**
+         * Ensure VideoQualitySettingsActivity is declared in AndroidManifest.xml (removed in YouTube 20.26+)
+         */
+        document("AndroidManifest.xml").use { document ->
+            val activityName = "com.google.android.apps.youtube.app.settings.videoquality.VideoQualitySettingsActivity"
+            val activities = document.getElementsByTagName("activity")
+            var alreadyDeclared = false
+            for (i in 0 until activities.length) {
+                val activity = activities.item(i) as? Element ?: continue
+                if (activity.getAttribute("android:name") == activityName) {
+                    alreadyDeclared = true
+                    break
+                }
+            }
+            if (!alreadyDeclared) {
+                val applicationNode = document.getElementsByTagName("application").item(0)
+                val activityElement = document.createElement("activity").apply {
+                    setAttribute("android:name", activityName)
+                    setAttribute("android:exported", "false")
+                }
+                applicationNode.appendChild(activityElement)
+            }
+        }
 
         /**
          * set revanced-patches version

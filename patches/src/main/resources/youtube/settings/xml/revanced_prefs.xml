@@ -19,6 +19,9 @@
             <EditTextPreference android:title="@string/revanced_frozen_cold_hash_data_title" android:key="revanced_frozen_cold_hash_data" />
             <SwitchPreference android:title="@string/revanced_disable_server_side_layout_title" android:key="revanced_disable_layout_updates" android:summary="@string/revanced_disable_server_side_layout_summary" />
         </PreferenceCategory>SETTINGS: FREEZE_LAYOUT_UPDATES -->
+        <!-- SETTINGS: DISABLE_CAIRO_ICONS -->
+            <SwitchPreference android:title="@string/revanced_disable_cairo_icons_title" android:key="revanced_disable_cairo_icons" android:summaryOn="@string/revanced_disable_cairo_icons_summary_on" android:summaryOff="@string/revanced_disable_cairo_icons_summary_off" />
+        <!-- SETTINGS: DISABLE_CAIRO_ICONS -->
     <!-- PREFERENCE_SCREEN: SPOOFING
     </PreferenceScreen>PREFERENCE_SCREEN: SPOOFING -->
 

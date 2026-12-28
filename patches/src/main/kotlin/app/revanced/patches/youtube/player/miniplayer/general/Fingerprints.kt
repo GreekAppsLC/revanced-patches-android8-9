@@ -77,8 +77,7 @@ internal const val MINIPLAYER_ANIMATED_EXPAND_FEATURE_KEY = 45644360L
 internal val miniplayerModernConstructorFingerprint = legacyFingerprint(
     name = "miniplayerModernConstructorFingerprint",
     accessFlags = AccessFlags.PUBLIC or AccessFlags.CONSTRUCTOR,
-    parameters = listOf("L"),
-    literals = listOf(45623000L),
+    literals = listOf(MINIPLAYER_INITIAL_SIZE_FEATURE_KEY),
 )
 
 internal val miniplayerModernViewParentFingerprint = legacyFingerprint(

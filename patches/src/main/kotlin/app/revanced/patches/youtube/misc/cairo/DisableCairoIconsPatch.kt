@@ -5,7 +5,6 @@ import app.revanced.patcher.patch.bytecodePatch
 import app.revanced.patches.youtube.utils.compatibility.Constants.YOUTUBE_PACKAGE_NAME
 import app.revanced.patches.youtube.utils.extension.Constants.MISC_PATH
 import app.revanced.patches.youtube.utils.missingresources.iconTypeForNumberFingerprint
-import app.revanced.patches.youtube.utils.missingresources.navigationBarGetDrawableFingerprint
 import app.revanced.patches.youtube.utils.patch.PatchList.DISABLE_CAIRO_ICONS
 import app.revanced.patches.youtube.utils.settings.ResourceUtils.addPreference
 import app.revanced.patches.youtube.utils.settings.settingsPatch
@@ -29,14 +28,6 @@ val disableCairoIconsPatch = bytecodePatch(
             """
                 invoke-static {p0}, $EXTENSION_CLASS_DESCRIPTOR->remapIconType(I)I
                 move-result p0
-            """
-        )
-
-        navigationBarGetDrawableFingerprint.methodOrThrow().addInstructions(
-            0,
-            """
-                invoke-static {p1}, $EXTENSION_CLASS_DESCRIPTOR->remapDrawableId(I)I
-                move-result p1
             """
         )
 

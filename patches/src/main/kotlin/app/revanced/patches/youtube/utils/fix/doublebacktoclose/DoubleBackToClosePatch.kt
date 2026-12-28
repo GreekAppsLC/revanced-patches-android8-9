@@ -7,6 +7,11 @@ import app.revanced.patches.shared.mainactivity.injectOnBackPressedMethodCall
 import app.revanced.patches.youtube.utils.extension.Constants.UTILS_PATH
 import app.revanced.patches.youtube.utils.scrollTopParentFingerprint
 import app.revanced.util.fingerprint.matchOrThrow
+import app.revanced.util.fingerprint.matchOrNull
+import app.revanced.util.getReference
+import app.revanced.util.indexOfFirstInstructionOrThrow
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import app.revanced.util.getWalkerMethod
 
 private const val EXTENSION_CLASS_DESCRIPTOR =
@@ -47,10 +52,20 @@ val doubleBackToClosePatch = bytecodePatch(
         /**
          * Inject the methods which stop of ScrollView
          */
-        scrollTopFingerprint.matchOrThrow(scrollTopParentFingerprint).let {
-            val insertIndex = it.patternMatch!!.endIndex
-
-            it.method.injectScrollView(insertIndex, "onStopScrollView")
+        val scrollTopMatch = scrollTopFingerprint.matchOrNull(scrollTopParentFingerprint)
+           if (scrollTopMatch != null) {
+            val insertIndex = scrollTopMatch.patternMatch!!.endIndex
+            scrollTopMatch.method.injectScrollView(insertIndex, "onStopScrollView")
+           } else {
+            scrollPositionFingerprint.matchOrThrow().let {
+        val scrollToTopMethod = it.getWalkerMethod(it.patternMatch!!.startIndex + 1)
+        val insertIndex = scrollToTopMethod.indexOfFirstInstructionOrThrow {
+            opcode == Opcode.INVOKE_VIRTUAL &&
+                getReference<MethodReference>()?.definingClass == "Landroid/support/v7/widget/RecyclerView;"
         }
+        scrollToTopMethod.injectScrollView(insertIndex, "onStopScrollView")
+            }
+        }
+
     }
 }

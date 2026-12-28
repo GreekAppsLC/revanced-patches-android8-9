@@ -10,7 +10,18 @@ internal val navigationBarGetDrawableFingerprint = legacyFingerprint(
     returnType = "Landroid/graphics/drawable/Drawable;",
     parameters = listOf("Landroid/content/Context;", "I"),
     customFingerprint = { methodDef, _ ->
-        methodDef.name == "a"
+        isVersion19 && methodDef.name == "a"
+    }
+)
+
+internal val iconType20Fingerprint = legacyFingerprint(
+    name = "iconType20Fingerprint",
+    accessFlags = AccessFlags.PUBLIC or AccessFlags.STATIC,
+    parameters = listOf("I"),
+    customFingerprint = { methodDef, classDef ->
+        classDef.type == "Lavfc;" &&
+            methodDef.name == "a" &&
+            methodDef.returnType == "Lavfc;"
     }
 )
 

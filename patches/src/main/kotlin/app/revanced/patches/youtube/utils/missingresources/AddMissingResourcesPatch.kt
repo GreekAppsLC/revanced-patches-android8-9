@@ -16,21 +16,54 @@ import app.revanced.patches.shared.mapping.ResourceType
 import app.revanced.patches.shared.mapping.getResourceId
 import app.revanced.util.copyResources
 import app.revanced.util.fingerprint.methodOrThrow
+import com.android.tools.smali.dexlib2.Opcode
 
-private val addMissingResourcesBytecodePatch: BytecodePatch = bytecodePatch {
+private val addMissingResourcesBytecodePatch = bytecodePatch {
     execute {
+        val iconTypeMethod = iconTypeForNumberFingerprint.methodOrThrow()
+
         // Hook navigation bar getDrawable to resolve button_color_transparent_background dynamically when p1 == 0
         val transparentBgId = getResourceId(ResourceType.DRAWABLE, "button_color_transparent_background")
-        navigationBarGetDrawableFingerprint.methodOrThrow().apply {
-            addInstructionsWithLabels(
-            0,
-            """
-                if-nez p1, :original
-                const p1, $transparentBgId
-            """,
-        ExternalLabel("original", getInstruction(0))
-        )
-    }
+        if (isVersion19) {
+            navigationBarGetDrawableFingerprint.methodOrThrow().apply {
+                addInstructionsWithLabels(
+                    0,
+                    """
+                        if-nez p1, :original
+                        const p1, $transparentBgId
+                    """,
+                    ExternalLabel("original", getInstruction(0))
+                )
+            }
+        } else {
+            iconType20Fingerprint.methodOrThrow().apply {
+                addInstructionsWithLabels(
+                    0,
+                    """
+                        if-nez p0, :skip_zero_warning
+                        const/16 p0, 0x184
+                    """,
+                    ExternalLabel("skip_zero_warning", getInstruction(0))
+                )
+                val returnIndices = implementation!!.instructions
+                    .mapIndexedNotNull { index, instruction ->
+                        if (instruction.opcode == Opcode.RETURN_OBJECT) index else null
+                    }
+                    .reversed()
+                for (returnIndex in returnIndices) {
+                    addInstructionsWithLabels(
+                        returnIndex,
+                        """
+                            if-nez p0, :skip_null_warning_$returnIndex
+                            const/16 p0, 0x184
+                            invoke-static {p0}, Lavfc;->a(I)Lavfc;
+                            move-result-object p0
+                        """,
+                        ExternalLabel("skip_null_warning_$returnIndex", getInstruction(returnIndex))
+                    )
+                }
+            }
+        }
  
         // Remap Cairo IconType enum IDs back to classic vector IconType IDs
         val iconTypeMethod = iconTypeForNumberFingerprint.methodOrThrow()
